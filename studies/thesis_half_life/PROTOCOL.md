@@ -73,3 +73,11 @@ Expectation: E7. the models overestimate how long growth theses last.
 
 No prices and no returns: a thesis can break and the stock can still do well. Growth includes acquisitions. XBRL starts
 in 2009-2011, so this is one era with one pandemic. Nothing here is a statement about any particular company.
+
+## Changes to this protocol
+
+- 2026-12-22, before any outcome was computed: the start year must also report a public float above zero on the cover of
+  its 10-K. Without this, wholly owned subsidiaries that file their own 10-K (about 7% of company-years) would count as
+  companies that somebody can hold a thesis about.
+- Same day, before any outcome: a year in which a needed figure is not tagged (about 17% of companies never tag operating
+  income) counts as unknown. The observation is censored there, not counted as a break.
