@@ -47,3 +47,10 @@ def test_two_year_ends_in_one_fiscal_year_keep_the_later():
 
 def test_every_thesis_has_words():
     assert all(t.words for t in THESES.values())
+
+
+def test_first_year_only_keeps_starts_that_follow_a_false_year():
+    from studies.thesis_half_life.analyze import first_year_only
+    df = pd.DataFrame({"cik": [1] * 4, "fy": [2010, 2011, 2012, 2013], "state": [True, False, True, True],
+                       "start": [True] * 4}, index=[9, 8, 7, 6])
+    assert list(first_year_only(df)["start"]) == [False, False, True, False]

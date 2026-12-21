@@ -1,0 +1,522 @@
+[
+ {
+  "id": "s01",
+  "improving": 1,
+  "signals": {
+   "revenue": false,
+   "growth": false,
+   "gross_margin": true,
+   "operating_margin": false,
+   "net_income": false,
+   "free_cash_flow": false
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 47,348.2 | 49,721.0 | 48,848.9 |\n| Revenue growth | n/a | 5.0% | -1.8% |\n| Gross margin | 46.2% | 45.5% | 46.3% |\n| Operating income ($M) | 4,890.4 | 4,487.7 | 3,551.9 |\n| Operating margin | 10.3% | 9.0% | 7.3% |\n| Net income ($M) | 3,499.8 | 3,042.0 | 1,755.7 |\n| Free cash flow ($M) | 5,327.9 | 5,733.5 | 4,276.2 |"
+ },
+ {
+  "id": "s02",
+  "improving": 1,
+  "signals": {
+   "revenue": false,
+   "growth": false,
+   "gross_margin": false,
+   "operating_margin": false,
+   "net_income": false,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 48,449.2 | 49,105.4 | 43,606.1 |\n| Revenue growth | n/a | 1.4% | -11.2% |\n| Gross margin | 12.2% | 13.5% | 12.9% |\n| Operating income ($M) | 3,629.2 | 4,749.8 | 4,116.3 |\n| Operating margin | 7.5% | 9.7% | 9.4% |\n| Net income ($M) | 2,627.3 | 3,255.7 | 2,745.9 |\n| Free cash flow ($M) | 2,879.6 | 1,824.7 | 5,494.3 |"
+ },
+ {
+  "id": "s03",
+  "improving": 1,
+  "signals": {
+   "revenue": false,
+   "growth": false,
+   "gross_margin": false,
+   "operating_margin": false,
+   "net_income": false,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 19,923.6 | 21,476.1 | 20,480.7 |\n| Revenue growth | n/a | 7.8% | -4.6% |\n| Gross margin | 60.6% | 59.4% | 59.2% |\n| Operating income ($M) | 5,728.8 | 5,355.7 | 3,144.3 |\n| Operating margin | 28.8% | 24.9% | 15.4% |\n| Net income ($M) | 4,015.4 | 3,824.3 | 2,518.1 |\n| Free cash flow ($M) | 2,286.4 | 3,915.9 | 3,934.2 |"
+ },
+ {
+  "id": "s04",
+  "improving": 1,
+  "signals": {
+   "revenue": true,
+   "growth": false,
+   "gross_margin": false,
+   "operating_margin": false,
+   "net_income": false,
+   "free_cash_flow": false
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 36,039.9 | 38,937.8 | 40,177.1 |\n| Revenue growth | n/a | 8.0% | 3.2% |\n| Gross margin | 29.8% | 30.5% | 29.4% |\n| Operating income ($M) | 1,926.6 | 2,881.7 | 2,765.0 |\n| Operating margin | 5.3% | 7.4% | 6.9% |\n| Net income ($M) | 1,262.3 | 2,048.3 | 2,026.9 |\n| Free cash flow ($M) | 1,274.6 | 2,774.3 | 626.3 |"
+ },
+ {
+  "id": "s05",
+  "improving": 1,
+  "signals": {
+   "revenue": true,
+   "growth": false,
+   "gross_margin": false,
+   "operating_margin": false,
+   "net_income": false,
+   "free_cash_flow": false
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 1,214.7 | 1,254.1 | 1,256.8 |\n| Revenue growth | n/a | 3.2% | 0.2% |\n| Gross margin | 32.4% | 32.3% | 31.2% |\n| Operating income ($M) | 115.2 | 100.9 | 58.7 |\n| Operating margin | 9.5% | 8.0% | 4.7% |\n| Net income ($M) | 75.9 | 62.9 | 26.3 |\n| Free cash flow ($M) | 88.7 | 85.7 | 76.6 |"
+ },
+ {
+  "id": "s06",
+  "improving": 1,
+  "signals": {
+   "revenue": true,
+   "growth": false,
+   "gross_margin": false,
+   "operating_margin": false,
+   "net_income": false,
+   "free_cash_flow": false
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 6,796.9 | 7,451.7 | 7,740.8 |\n| Revenue growth | n/a | 9.6% | 3.9% |\n| Gross margin | 25.4% | 30.3% | 25.8% |\n| Operating income ($M) | 970.4 | 1,474.8 | 1,002.9 |\n| Operating margin | 14.3% | 19.8% | 13.0% |\n| Net income ($M) | 777.8 | 1,144.2 | 850.9 |\n| Free cash flow ($M) | 879.9 | 883.6 | 84.3 |"
+ },
+ {
+  "id": "s07",
+  "improving": 1,
+  "signals": {
+   "revenue": false,
+   "growth": false,
+   "gross_margin": false,
+   "operating_margin": false,
+   "net_income": false,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 20,824.4 | 21,741.3 | 18,603.6 |\n| Revenue growth | n/a | 4.4% | -14.4% |\n| Gross margin | 12.7% | 9.4% | 6.4% |\n| Operating income ($M) | 883.4 | 336.2 | -270.6 |\n| Operating margin | 4.2% | 1.5% | -1.5% |\n| Net income ($M) | 972.4 | 75.3 | -1,755.6 |\n| Free cash flow ($M) | 377.5 | -539.4 | 1,049.5 |"
+ },
+ {
+  "id": "s08",
+  "improving": 1,
+  "signals": {
+   "revenue": true,
+   "growth": false,
+   "gross_margin": false,
+   "operating_margin": false,
+   "net_income": false,
+   "free_cash_flow": false
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 12,453.2 | 14,587.9 | 16,565.6 |\n| Revenue growth | n/a | 17.1% | 13.6% |\n| Gross margin | 51.6% | 51.0% | 49.0% |\n| Operating income ($M) | 2,129.3 | 2,149.9 | 1,245.5 |\n| Operating margin | 17.1% | 14.7% | 7.5% |\n| Net income ($M) | 1,459.5 | 2,102.2 | 556.6 |\n| Free cash flow ($M) | 714.5 | 1,196.8 | 669.2 |"
+ },
+ {
+  "id": "s09",
+  "improving": 2,
+  "signals": {
+   "revenue": false,
+   "growth": false,
+   "gross_margin": true,
+   "operating_margin": true,
+   "net_income": false,
+   "free_cash_flow": false
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 46,554.8 | 46,849.6 | 39,746.2 |\n| Revenue growth | n/a | 0.6% | -15.2% |\n| Gross margin | 34.9% | 36.0% | 36.7% |\n| Operating income ($M) | 5,181.6 | 5,776.8 | 4,909.5 |\n| Operating margin | 11.1% | 12.3% | 12.4% |\n| Net income ($M) | 3,781.3 | 3,758.6 | 3,378.8 |\n| Free cash flow ($M) | 2,947.9 | 3,684.9 | 3,514.9 |"
+ },
+ {
+  "id": "s10",
+  "improving": 2,
+  "signals": {
+   "revenue": false,
+   "growth": false,
+   "gross_margin": true,
+   "operating_margin": false,
+   "net_income": true,
+   "free_cash_flow": false
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 43,889.3 | 50,475.5 | 39,031.7 |\n| Revenue growth | n/a | 15.0% | -22.7% |\n| Gross margin | 43.0% | 40.1% | 40.8% |\n| Operating income ($M) | 9,089.8 | 9,954.5 | 4,833.3 |\n| Operating margin | 20.7% | 19.7% | 12.4% |\n| Net income ($M) | 6,407.0 | 6,407.0 | 11,496.0 |\n| Free cash flow ($M) | 6,946.3 | 4,503.6 | -3,777.2 |"
+ },
+ {
+  "id": "s11",
+  "improving": 2,
+  "signals": {
+   "revenue": true,
+   "growth": false,
+   "gross_margin": true,
+   "operating_margin": false,
+   "net_income": false,
+   "free_cash_flow": false
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 45,816.5 | 49,408.6 | 49,853.8 |\n| Revenue growth | n/a | 7.8% | 0.9% |\n| Gross margin | 23.3% | 25.2% | 26.5% |\n| Operating income ($M) | 6,423.8 | 7,656.2 | 7,248.8 |\n| Operating margin | 14.0% | 15.5% | 14.5% |\n| Net income ($M) | 4,218.1 | 5,050.9 | 4,783.4 |\n| Free cash flow ($M) | 4,748.5 | 5,223.1 | 4,867.8 |"
+ },
+ {
+  "id": "s12",
+  "improving": 2,
+  "signals": {
+   "revenue": true,
+   "growth": false,
+   "gross_margin": false,
+   "operating_margin": false,
+   "net_income": true,
+   "free_cash_flow": false
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 9,561.1 | 10,856.3 | 11,162.6 |\n| Revenue growth | n/a | 13.5% | 2.8% |\n| Gross margin | 26.4% | 29.1% | 28.8% |\n| Operating income ($M) | 652.1 | 955.6 | 957.3 |\n| Operating margin | 6.8% | 8.8% | 8.6% |\n| Net income ($M) | 459.7 | 618.4 | 708.1 |\n| Free cash flow ($M) | 492.1 | 1,028.1 | 372.1 |"
+ },
+ {
+  "id": "s13",
+  "improving": 2,
+  "signals": {
+   "revenue": false,
+   "growth": false,
+   "gross_margin": true,
+   "operating_margin": false,
+   "net_income": false,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 34,300.5 | 34,731.3 | 32,107.8 |\n| Revenue growth | n/a | 1.3% | -7.6% |\n| Gross margin | 25.4% | 25.6% | 26.4% |\n| Operating income ($M) | 2,696.3 | 3,651.0 | 2,911.0 |\n| Operating margin | 7.9% | 10.5% | 9.1% |\n| Net income ($M) | 2,083.8 | 2,511.6 | 1,887.3 |\n| Free cash flow ($M) | 1,824.6 | 1,813.8 | 3,488.9 |"
+ },
+ {
+  "id": "s14",
+  "improving": 2,
+  "signals": {
+   "revenue": false,
+   "growth": false,
+   "gross_margin": true,
+   "operating_margin": true,
+   "net_income": false,
+   "free_cash_flow": false
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 1,914.0 | 2,656.3 | 2,345.5 |\n| Revenue growth | n/a | 38.8% | -11.7% |\n| Gross margin | 7.7% | 7.6% | 8.7% |\n| Operating income ($M) | 19.3 | 51.3 | 47.1 |\n| Operating margin | 1.0% | 1.9% | 2.0% |\n| Net income ($M) | 11.6 | 34.1 | 22.8 |\n| Free cash flow ($M) | 28.7 | 70.0 | 44.1 |"
+ },
+ {
+  "id": "s15",
+  "improving": 2,
+  "signals": {
+   "revenue": false,
+   "growth": true,
+   "gross_margin": true,
+   "operating_margin": false,
+   "net_income": false,
+   "free_cash_flow": false
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 48,903.9 | 47,687.9 | 47,204.2 |\n| Revenue growth | n/a | -2.5% | -1.0% |\n| Gross margin | 30.2% | 28.8% | 29.1% |\n| Operating income ($M) | 2,310.8 | 663.3 | 629.3 |\n| Operating margin | 4.7% | 1.4% | 1.3% |\n| Net income ($M) | 1,280.7 | 432.0 | 214.8 |\n| Free cash flow ($M) | 1,962.7 | 1,363.5 | 533.9 |"
+ },
+ {
+  "id": "s16",
+  "improving": 2,
+  "signals": {
+   "revenue": true,
+   "growth": false,
+   "gross_margin": false,
+   "operating_margin": false,
+   "net_income": true,
+   "free_cash_flow": false
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 8,196.2 | 9,732.9 | 10,006.8 |\n| Revenue growth | n/a | 18.7% | 2.8% |\n| Gross margin | 68.0% | 68.4% | 67.7% |\n| Operating income ($M) | 2,089.0 | 2,611.0 | 2,631.7 |\n| Operating margin | 25.5% | 26.8% | 26.3% |\n| Net income ($M) | 1,236.1 | 2,395.0 | 2,511.3 |\n| Free cash flow ($M) | 2,710.2 | 2,468.1 | 1,902.8 |"
+ },
+ {
+  "id": "s17",
+  "improving": 3,
+  "signals": {
+   "revenue": true,
+   "growth": true,
+   "gross_margin": false,
+   "operating_margin": false,
+   "net_income": false,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 51,325.6 | 43,641.0 | 47,529.9 |\n| Revenue growth | n/a | -15.0% | 8.9% |\n| Gross margin | 16.0% | 12.6% | 8.0% |\n| Operating income ($M) | 6,622.7 | 2,929.4 | -5,301.1 |\n| Operating margin | 12.9% | 6.7% | -11.2% |\n| Net income ($M) | 6,384.8 | 2,830.2 | -5,186.6 |\n| Free cash flow ($M) | 3,446.2 | -946.8 | 537.3 |"
+ },
+ {
+  "id": "s18",
+  "improving": 3,
+  "signals": {
+   "revenue": true,
+   "growth": false,
+   "gross_margin": true,
+   "operating_margin": true,
+   "net_income": false,
+   "free_cash_flow": false
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 1,675.8 | 2,071.9 | 2,380.8 |\n| Revenue growth | n/a | 23.6% | 14.9% |\n| Gross margin | 39.0% | 40.5% | 42.4% |\n| Operating income ($M) | 83.3 | 122.2 | 208.2 |\n| Operating margin | 5.0% | 5.9% | 8.7% |\n| Net income ($M) | 309.3 | 1,160.6 | 172.1 |\n| Free cash flow ($M) | 162.3 | 177.9 | -5.5 |"
+ },
+ {
+  "id": "s19",
+  "improving": 3,
+  "signals": {
+   "revenue": true,
+   "growth": false,
+   "gross_margin": false,
+   "operating_margin": false,
+   "net_income": true,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 22,182.6 | 22,923.8 | 23,169.0 |\n| Revenue growth | n/a | 3.3% | 1.1% |\n| Gross margin | 13.6% | 13.4% | 13.3% |\n| Operating income ($M) | 522.8 | 564.9 | 545.6 |\n| Operating margin | 2.4% | 2.5% | 2.4% |\n| Net income ($M) | 306.2 | 326.4 | 327.1 |\n| Free cash flow ($M) | 246.0 | 432.7 | 720.5 |"
+ },
+ {
+  "id": "s20",
+  "improving": 3,
+  "signals": {
+   "revenue": false,
+   "growth": false,
+   "gross_margin": false,
+   "operating_margin": true,
+   "net_income": true,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 24,777.0 | 25,975.4 | 25,833.5 |\n| Revenue growth | n/a | 4.8% | -0.5% |\n| Gross margin | 32.6% | 35.0% | 33.3% |\n| Operating income ($M) | 3,045.4 | 2,111.0 | 3,432.3 |\n| Operating margin | 12.3% | 8.1% | 13.3% |\n| Net income ($M) | 1,919.5 | 353.1 | 1,003.9 |\n| Free cash flow ($M) | 2,761.7 | 4,298.3 | 4,423.3 |"
+ },
+ {
+  "id": "s21",
+  "improving": 3,
+  "signals": {
+   "revenue": true,
+   "growth": true,
+   "gross_margin": false,
+   "operating_margin": false,
+   "net_income": false,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 11,737.7 | 11,361.6 | 11,821.1 |\n| Revenue growth | n/a | -3.2% | 4.0% |\n| Gross margin | 40.9% | 39.5% | 37.6% |\n| Operating income ($M) | 1,909.2 | 2,345.1 | 1,562.9 |\n| Operating margin | 16.3% | 20.6% | 13.2% |\n| Net income ($M) | 883.6 | 1,349.8 | 884.0 |\n| Free cash flow ($M) | 1,597.8 | 669.4 | 1,001.7 |"
+ },
+ {
+  "id": "s22",
+  "improving": 3,
+  "signals": {
+   "revenue": true,
+   "growth": true,
+   "gross_margin": false,
+   "operating_margin": false,
+   "net_income": false,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 1,511.5 | 1,548.0 | 1,598.7 |\n| Revenue growth | n/a | 2.4% | 3.3% |\n| Gross margin | 45.5% | 45.1% | 44.9% |\n| Operating income ($M) | 70.4 | 155.4 | 150.6 |\n| Operating margin | 4.7% | 10.0% | 9.4% |\n| Net income ($M) | 50.0 | 119.5 | 112.7 |\n| Free cash flow ($M) | 78.4 | 85.5 | 180.5 |"
+ },
+ {
+  "id": "s23",
+  "improving": 3,
+  "signals": {
+   "revenue": true,
+   "growth": true,
+   "gross_margin": false,
+   "operating_margin": false,
+   "net_income": false,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 17,860.9 | 18,306.2 | 39,408.4 |\n| Revenue growth | n/a | 2.5% | 115.3% |\n| Gross margin | 5.5% | 4.8% | 3.0% |\n| Operating income ($M) | 825.8 | 773.0 | 282.6 |\n| Operating margin | 4.6% | 4.2% | 0.7% |\n| Net income ($M) | 524.1 | 503.5 | -339.2 |\n| Free cash flow ($M) | 780.9 | 652.3 | 1,522.5 |"
+ },
+ {
+  "id": "s24",
+  "improving": 3,
+  "signals": {
+   "revenue": true,
+   "growth": false,
+   "gross_margin": false,
+   "operating_margin": false,
+   "net_income": true,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 28,632.5 | 33,046.6 | 33,271.5 |\n| Revenue growth | n/a | 15.4% | 0.7% |\n| Gross margin | 30.1% | 28.8% | 27.6% |\n| Operating income ($M) | 2,190.9 | 2,599.0 | 2,614.2 |\n| Operating margin | 7.7% | 7.9% | 7.9% |\n| Net income ($M) | 1,328.2 | 1,471.3 | 1,686.9 |\n| Free cash flow ($M) | 2,179.2 | 2,362.3 | 3,303.1 |"
+ },
+ {
+  "id": "s25",
+  "improving": 4,
+  "signals": {
+   "revenue": false,
+   "growth": false,
+   "gross_margin": true,
+   "operating_margin": true,
+   "net_income": true,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 12,553.4 | 13,130.2 | 12,927.0 |\n| Revenue growth | n/a | 4.6% | -1.5% |\n| Gross margin | 35.3% | 33.9% | 36.7% |\n| Operating income ($M) | 2,170.1 | 2,186.5 | 2,664.5 |\n| Operating margin | 17.3% | 16.7% | 20.6% |\n| Net income ($M) | 912.0 | 1,142.7 | 1,741.5 |\n| Free cash flow ($M) | 1,247.1 | 1,192.2 | 1,214.1 |"
+ },
+ {
+  "id": "s26",
+  "improving": 4,
+  "signals": {
+   "revenue": true,
+   "growth": true,
+   "gross_margin": false,
+   "operating_margin": false,
+   "net_income": true,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 30,287.0 | 31,750.8 | 35,162.3 |\n| Revenue growth | n/a | 4.8% | 10.7% |\n| Gross margin | 84.1% | 82.6% | 81.1% |\n| Operating income ($M) | 7,002.5 | 5,298.0 | 5,321.8 |\n| Operating margin | 23.1% | 16.7% | 15.1% |\n| Net income ($M) | 5,777.1 | 4,152.4 | 4,473.8 |\n| Free cash flow ($M) | 8,702.1 | 8,116.7 | 8,300.2 |"
+ },
+ {
+  "id": "s27",
+  "improving": 4,
+  "signals": {
+   "revenue": true,
+   "growth": false,
+   "gross_margin": false,
+   "operating_margin": true,
+   "net_income": true,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 38,313.8 | 38,783.1 | 39,159.2 |\n| Revenue growth | n/a | 1.2% | 1.0% |\n| Gross margin | 26.7% | 26.6% | 26.5% |\n| Operating income ($M) | 844.6 | 923.8 | 935.4 |\n| Operating margin | 2.2% | 2.4% | 2.4% |\n| Net income ($M) | 1,087.6 | 693.4 | 751.3 |\n| Free cash flow ($M) | 773.1 | 582.2 | 776.2 |"
+ },
+ {
+  "id": "s28",
+  "improving": 4,
+  "signals": {
+   "revenue": true,
+   "growth": false,
+   "gross_margin": true,
+   "operating_margin": false,
+   "net_income": true,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 11,412.2 | 13,833.0 | 15,789.0 |\n| Revenue growth | n/a | 21.2% | 14.1% |\n| Gross margin | 36.0% | 35.6% | 35.9% |\n| Operating income ($M) | 1,539.3 | 1,846.0 | 2,007.7 |\n| Operating margin | 13.5% | 13.3% | 12.7% |\n| Net income ($M) | 963.2 | 1,305.2 | 1,548.1 |\n| Free cash flow ($M) | 613.4 | 796.1 | 1,496.8 |"
+ },
+ {
+  "id": "s29",
+  "improving": 4,
+  "signals": {
+   "revenue": true,
+   "growth": true,
+   "gross_margin": true,
+   "operating_margin": false,
+   "net_income": true,
+   "free_cash_flow": false
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 17,241.0 | 18,438.0 | 20,001.5 |\n| Revenue growth | n/a | 6.9% | 8.5% |\n| Gross margin | 28.0% | 27.8% | 28.1% |\n| Operating income ($M) | 1,193.7 | 1,305.7 | 1,379.2 |\n| Operating margin | 6.9% | 7.1% | 6.9% |\n| Net income ($M) | 748.4 | 832.3 | 898.8 |\n| Free cash flow ($M) | 688.2 | 1,164.8 | 984.3 |"
+ },
+ {
+  "id": "s30",
+  "improving": 4,
+  "signals": {
+   "revenue": true,
+   "growth": false,
+   "gross_margin": true,
+   "operating_margin": true,
+   "net_income": false,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 31,194.3 | 34,773.4 | 37,313.2 |\n| Revenue growth | n/a | 11.5% | 7.3% |\n| Gross margin | 35.1% | 36.7% | 39.1% |\n| Operating income ($M) | 2,462.8 | 3,594.8 | 4,679.4 |\n| Operating margin | 7.9% | 10.3% | 12.5% |\n| Net income ($M) | 1,063.1 | 2,412.2 | 2,290.1 |\n| Free cash flow ($M) | 2,052.8 | 1,435.0 | 2,963.1 |"
+ },
+ {
+  "id": "s31",
+  "improving": 4,
+  "signals": {
+   "revenue": true,
+   "growth": true,
+   "gross_margin": false,
+   "operating_margin": false,
+   "net_income": true,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 33,165.9 | 35,255.5 | 47,305.6 |\n| Revenue growth | n/a | 6.3% | 34.2% |\n| Gross margin | 39.3% | 38.2% | 36.6% |\n| Operating income ($M) | 7,019.0 | 7,001.6 | 8,221.7 |\n| Operating margin | 21.2% | 19.9% | 17.4% |\n| Net income ($M) | 4,767.0 | 4,611.9 | 5,058.9 |\n| Free cash flow ($M) | 1,508.7 | 4,029.5 | 4,948.2 |"
+ },
+ {
+  "id": "s32",
+  "improving": 4,
+  "signals": {
+   "revenue": true,
+   "growth": true,
+   "gross_margin": false,
+   "operating_margin": true,
+   "net_income": false,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 29,377.2 | 32,131.7 | 40,188.5 |\n| Revenue growth | n/a | 9.4% | 25.1% |\n| Gross margin | 23.0% | 24.2% | 24.2% |\n| Operating income ($M) | 2,049.7 | 2,307.0 | 3,522.1 |\n| Operating margin | 7.0% | 7.2% | 8.8% |\n| Net income ($M) | 1,223.8 | 2,665.5 | 2,271.4 |\n| Free cash flow ($M) | 1,055.7 | 1,481.4 | 1,932.8 |"
+ },
+ {
+  "id": "s33",
+  "improving": 5,
+  "signals": {
+   "revenue": true,
+   "growth": false,
+   "gross_margin": true,
+   "operating_margin": true,
+   "net_income": true,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 3,979.3 | 4,259.5 | 4,351.5 |\n| Revenue growth | n/a | 7.0% | 2.2% |\n| Gross margin | 45.6% | 43.2% | 49.0% |\n| Operating income ($M) | 247.2 | 367.8 | 455.0 |\n| Operating margin | 6.2% | 8.6% | 10.5% |\n| Net income ($M) | 200.6 | 242.2 | 336.9 |\n| Free cash flow ($M) | 640.8 | 177.5 | 481.9 |"
+ },
+ {
+  "id": "s34",
+  "improving": 5,
+  "signals": {
+   "revenue": true,
+   "growth": true,
+   "gross_margin": false,
+   "operating_margin": true,
+   "net_income": true,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 33,494.1 | 33,900.5 | 34,598.5 |\n| Revenue growth | n/a | 1.2% | 2.1% |\n| Gross margin | 39.6% | 39.1% | 38.6% |\n| Operating income ($M) | 3,914.0 | 3,207.2 | 4,090.7 |\n| Operating margin | 11.7% | 9.5% | 11.8% |\n| Net income ($M) | 2,624.0 | 2,014.4 | 2,977.5 |\n| Free cash flow ($M) | 2,509.2 | 1,749.4 | 2,624.0 |"
+ },
+ {
+  "id": "s35",
+  "improving": 5,
+  "signals": {
+   "revenue": true,
+   "growth": true,
+   "gross_margin": false,
+   "operating_margin": true,
+   "net_income": true,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 11,901.8 | 10,617.4 | 11,355.4 |\n| Revenue growth | n/a | -10.8% | 7.0% |\n| Gross margin | 83.1% | 82.3% | 81.6% |\n| Operating income ($M) | 1,885.0 | 1,463.1 | 1,766.3 |\n| Operating margin | 15.8% | 13.8% | 15.6% |\n| Net income ($M) | 1,263.2 | 1,006.1 | 1,247.6 |\n| Free cash flow ($M) | 1,408.0 | 1,102.5 | 1,454.2 |"
+ },
+ {
+  "id": "s36",
+  "improving": 5,
+  "signals": {
+   "revenue": true,
+   "growth": false,
+   "gross_margin": true,
+   "operating_margin": true,
+   "net_income": true,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 9,404.3 | 12,429.7 | 14,926.7 |\n| Revenue growth | n/a | 32.2% | 20.1% |\n| Gross margin | 76.6% | 75.4% | 76.7% |\n| Operating income ($M) | 1,830.1 | 2,728.3 | 3,492.2 |\n| Operating margin | 19.5% | 21.9% | 23.4% |\n| Net income ($M) | 1,707.4 | 2,412.3 | 3,229.7 |\n| Free cash flow ($M) | 3,387.3 | 4,078.3 | 4,871.8 |"
+ },
+ {
+  "id": "s37",
+  "improving": 5,
+  "signals": {
+   "revenue": true,
+   "growth": true,
+   "gross_margin": false,
+   "operating_margin": true,
+   "net_income": true,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 9,659.5 | 10,083.5 | 16,515.0 |\n| Revenue growth | n/a | 4.4% | 63.8% |\n| Gross margin | 33.6% | 33.5% | 32.8% |\n| Operating income ($M) | 500.8 | 380.7 | 1,396.4 |\n| Operating margin | 5.2% | 3.8% | 8.5% |\n| Net income ($M) | 270.2 | 230.0 | 1,039.5 |\n| Free cash flow ($M) | 162.0 | 540.3 | 2,492.0 |"
+ },
+ {
+  "id": "s38",
+  "improving": 5,
+  "signals": {
+   "revenue": true,
+   "growth": true,
+   "gross_margin": true,
+   "operating_margin": true,
+   "net_income": false,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 35,494.5 | 35,299.5 | 49,481.5 |\n| Revenue growth | n/a | -0.5% | 40.2% |\n| Gross margin | 4.9% | 5.0% | 5.8% |\n| Operating income ($M) | 540.1 | 392.8 | 551.8 |\n| Operating margin | 1.5% | 1.1% | 1.1% |\n| Net income ($M) | 357.6 | 262.5 | 156.9 |\n| Free cash flow ($M) | 226.1 | 850.2 | 1,217.5 |"
+ },
+ {
+  "id": "s39",
+  "improving": 5,
+  "signals": {
+   "revenue": true,
+   "growth": false,
+   "gross_margin": true,
+   "operating_margin": true,
+   "net_income": true,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 5,529.4 | 6,606.6 | 7,487.0 |\n| Revenue growth | n/a | 19.5% | 13.3% |\n| Gross margin | 25.1% | 26.9% | 29.1% |\n| Operating income ($M) | 392.7 | 566.0 | 749.9 |\n| Operating margin | 7.1% | 8.6% | 10.0% |\n| Net income ($M) | 715.0 | 284.7 | 346.5 |\n| Free cash flow ($M) | 120.3 | 422.7 | 474.6 |"
+ },
+ {
+  "id": "s40",
+  "improving": 5,
+  "signals": {
+   "revenue": true,
+   "growth": false,
+   "gross_margin": true,
+   "operating_margin": true,
+   "net_income": true,
+   "free_cash_flow": true
+  },
+  "text": "| | Year 1 | Year 2 | Year 3 |\n|---|---|---|---|\n| Revenue ($M) | 35,891.1 | 39,045.1 | 42,346.7 |\n| Revenue growth | n/a | 8.8% | 8.5% |\n| Gross margin | 28.6% | 28.8% | 28.9% |\n| Operating income ($M) | 3,284.0 | 3,886.0 | 4,319.0 |\n| Operating margin | 9.1% | 10.0% | 10.2% |\n| Net income ($M) | 1,948.2 | 2,262.3 | 2,910.5 |\n| Free cash flow ($M) | 1,776.3 | 1,990.0 | 2,064.4 |"
+ }
+]
