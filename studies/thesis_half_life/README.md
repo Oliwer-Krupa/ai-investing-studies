@@ -73,7 +73,7 @@ answers are within about two points of the truth.
 | 20% growth in each of the next 3 years | **11%** | 11% | 18% | 14% |
 | Back at 20% a year after falling below | **14%** | 21% | 15% | 16% |
 | Revenue grows in each of the next 5 years | **30%** | 32% | 33% | 18% |
-| 20% margin kept for 5 years | **42%** | 54% | 67% | 45% |
+| 20% margin kept for 5 years | **41%** | 54% | 67% | 45% |
 | Margin expands again next year | **50%** | 48% | 45% | 42% |
 | Margin expands 3 more years in a row | **11%** | 11% | 13% | 12% |
 | Operating profit in each of the next 5 years | **67%** | 67% | 81% | 60% |

@@ -69,7 +69,7 @@ def score() -> dict:
         answers.setdefault(record["model"], []).append(extract_json(record["answers"][0]))
     table = {}
     for n, (code, (words, read)) in enumerate(QUESTIONS.items(), 1):
-        table[code] = {"question": words, "truth": round(100 * read(main), 1),
+        table[code] = {"question": words, "truth": round(100 * read(main), 2),
                        **{m: {"median": statistics.median(a[str(n)] for a in answers[m]),
                               "min": min(a[str(n)] for a in answers[m]), "max": max(a[str(n)] for a in answers[m])}
                           for m in MODELS if m in answers}}

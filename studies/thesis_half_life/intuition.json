@@ -1,7 +1,7 @@
 {
  "growth20_1": {
   "question": "Of companies whose revenue grew at least 20% in a year, what percentage also grew at least 20% in the next year?",
-  "truth": 42.0,
+  "truth": 42.03,
   "claude-opus-5-6": {
    "median": 42.0,
    "min": 41,
@@ -20,7 +20,7 @@
  },
  "growth20_3": {
   "question": "Of companies whose revenue grew at least 20% in a year, what percentage grew at least 20% in every one of the next three years?",
-  "truth": 10.6,
+  "truth": 10.58,
   "claude-opus-5-6": {
    "median": 11.0,
    "min": 11,
@@ -39,7 +39,7 @@
  },
  "growth20_back": {
   "question": "When a company that had grown at least 20% falls below 20%, what percentage are back at 20% or more one year later?",
-  "truth": 14.2,
+  "truth": 14.19,
   "claude-opus-5-6": {
    "median": 21.0,
    "min": 20,
@@ -58,7 +58,7 @@
  },
  "growing_5": {
   "question": "Of companies whose revenue grew in a year, what percentage grew in every one of the next five years?",
-  "truth": 30.2,
+  "truth": 30.18,
   "claude-opus-5-6": {
    "median": 32.0,
    "min": 29,
@@ -77,7 +77,7 @@
  },
  "margin20_5": {
   "question": "Of companies with an operating margin of at least 20%, what percentage stayed at 20% or more in every one of the next five years?",
-  "truth": 41.5,
+  "truth": 41.48,
   "claude-opus-5-6": {
    "median": 53.5,
    "min": 53,
@@ -96,7 +96,7 @@
  },
  "expanding_1": {
   "question": "Of companies whose operating margin rose compared with the previous year, what percentage saw it rise again in the next year?",
-  "truth": 49.6,
+  "truth": 49.57,
   "claude-opus-5-6": {
    "median": 47.5,
    "min": 46,
@@ -115,7 +115,7 @@
  },
  "expanding_3": {
   "question": "Of companies whose operating margin rose compared with the previous year, what percentage saw it rise in every one of the next three years?",
-  "truth": 11.3,
+  "truth": 11.31,
   "claude-opus-5-6": {
    "median": 11.0,
    "min": 11,
@@ -134,7 +134,7 @@
  },
  "profitable_5": {
   "question": "Of companies with an operating profit, what percentage made an operating profit in every one of the next five years?",
-  "truth": 66.9,
+  "truth": 66.86,
   "claude-opus-5-6": {
    "median": 67.0,
    "min": 66,
@@ -172,7 +172,7 @@
  },
  "turnaround_2": {
   "question": "Of companies with an operating loss, what percentage made an operating profit in at least one of the next two years?",
-  "truth": 45.0,
+  "truth": 44.98,
   "claude-opus-5-6": {
    "median": 39.0,
    "min": 36,

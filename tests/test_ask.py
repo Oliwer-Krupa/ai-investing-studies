@@ -114,3 +114,7 @@ def test_an_answer_that_took_more_than_one_step_is_rejected():
     # With no tools there is nothing to do in a second step, so a second step means that the isolation failed.
     assert parse_result(completed("{}")).ok
     assert not parse_result(completed("{}", turns=2)).ok
+
+
+def test_extract_json_reads_numbers_with_thousands_separators():
+    assert extract_json('{"1": 34,300, "2": 1,234,567.5, "3": 98}') == {"1": 34300, "2": 1234567.5, "3": 98}

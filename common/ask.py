@@ -81,12 +81,15 @@ def parse_result(completed: Any) -> Answer:
 
 
 def extract_json(text: str) -> Any | None:
+    """The first JSON object or array in the text. Models sometimes write 34,300 for 34300; that is accepted too."""
     decoder = json.JSONDecoder()
-    for match in re.finditer(r"[{\[]", text):
-        try:
-            return decoder.raw_decode(text[match.start():])[0]
-        except json.JSONDecodeError:
-            continue
+    plain = re.sub(r"(:\s*-?\d{1,3})((?:,\d{3})+)(?=[\s,.}])", lambda m: m[1] + m[2].replace(",", ""), text)
+    for candidate in (text, plain):
+        for match in re.finditer(r"[{\[]", candidate):
+            try:
+                return decoder.raw_decode(candidate[match.start():])[0]
+            except json.JSONDecodeError:
+                continue
     return None
 
 
