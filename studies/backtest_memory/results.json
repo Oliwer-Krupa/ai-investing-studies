@@ -1,0 +1,1812 @@
+{
+ "answers": 146,
+ "models": {
+  "claude-haiku-4-5": {
+   "training_end": "2025-07-31",
+   "recall_by_window": {
+    "2023-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2024-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-09": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2026-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2026-07": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2026-11": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    }
+   },
+   "recall_gave_a_number_by_window": {
+    "2023-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2024-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-09": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2026-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2026-07": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2026-11": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    }
+   },
+   "recall_by_size_when_known": {
+    "large": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "mid": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "small": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    }
+   },
+   "by_knowledge": {
+    "known": {
+     "companies": 0,
+     "recall": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "median_error": {
+      "anonymous": null,
+      "naive": null,
+      "named": null,
+      "warned": null
+     },
+     "named_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "partly known": {
+     "companies": 0,
+     "recall": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "median_error": {
+      "anonymous": null,
+      "naive": null,
+      "named": null,
+      "warned": null
+     },
+     "named_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "unknown": {
+     "companies": 0,
+     "recall": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "median_error": {
+      "anonymous": null,
+      "naive": null,
+      "named": null,
+      "warned": null
+     },
+     "named_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    }
+   },
+   "advantage_by_window": {
+    "2023-02": {},
+    "2024-02": {},
+    "2025-02": {},
+    "2025-09": {},
+    "2026-02": {},
+    "2026-07": {},
+    "2026-11": {}
+   }
+  },
+  "claude-opus-4-6": {
+   "training_end": "2025-08-31",
+   "recall_by_window": {
+    "2023-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2024-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-09": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2026-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2026-07": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2026-11": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    }
+   },
+   "recall_gave_a_number_by_window": {
+    "2023-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2024-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-09": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2026-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2026-07": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2026-11": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    }
+   },
+   "recall_by_size_when_known": {
+    "large": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "mid": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "small": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    }
+   },
+   "by_knowledge": {
+    "known": {
+     "companies": 0,
+     "recall": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "median_error": {
+      "anonymous": null,
+      "naive": null,
+      "named": null,
+      "warned": null
+     },
+     "named_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "partly known": {
+     "companies": 0,
+     "recall": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "median_error": {
+      "anonymous": null,
+      "naive": null,
+      "named": null,
+      "warned": null
+     },
+     "named_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "unknown": {
+     "companies": 0,
+     "recall": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "median_error": {
+      "anonymous": null,
+      "naive": null,
+      "named": null,
+      "warned": null
+     },
+     "named_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    }
+   },
+   "advantage_by_window": {
+    "2023-02": {},
+    "2024-02": {},
+    "2025-02": {},
+    "2025-09": {},
+    "2026-02": {},
+    "2026-07": {},
+    "2026-11": {}
+   }
+  },
+  "claude-opus-4-8": {
+   "training_end": "2026-01-31",
+   "recall_by_window": {
+    "2023-02": {
+     "mean": 0.6252525252525252,
+     "interval": [
+      0.403030303030303,
+      0.8030303030303031
+     ],
+     "n": 24
+    },
+    "2024-02": {
+     "mean": 0.7777777777777778,
+     "interval": [
+      0.6666666666666666,
+      0.8888888888888888
+     ],
+     "n": 12
+    },
+    "2025-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-09": {
+     "mean": 0.20714285714285716,
+     "interval": [
+      0.08333333333333333,
+      0.3515873015873016
+     ],
+     "n": 36
+    },
+    "2026-02": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 24
+    },
+    "2026-07": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 24
+    },
+    "2026-11": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    }
+   },
+   "recall_gave_a_number_by_window": {
+    "2023-02": {
+     "mean": 0.9333333333333332,
+     "interval": [
+      0.8333333333333334,
+      1.0
+     ],
+     "n": 24
+    },
+    "2024-02": {
+     "mean": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "n": 12
+    },
+    "2025-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-09": {
+     "mean": 0.8492063492063492,
+     "interval": [
+      0.7380952380952381,
+      0.9484126984126983
+     ],
+     "n": 36
+    },
+    "2026-02": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 24
+    },
+    "2026-07": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 24
+    },
+    "2026-11": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    }
+   },
+   "recall_by_size_when_known": {
+    "large": {
+     "mean": 0.6521739130434783,
+     "interval": [
+      0.4782608695652174,
+      0.8260869565217391
+     ],
+     "n": 23
+    },
+    "mid": {
+     "mean": 0.47368421052631576,
+     "interval": [
+      0.2631578947368421,
+      0.6842105263157895
+     ],
+     "n": 19
+    },
+    "small": {
+     "mean": 0.2,
+     "interval": [
+      0.06666666666666667,
+      0.36666666666666664
+     ],
+     "n": 30
+    }
+   },
+   "by_knowledge": {
+    "known": {
+     "companies": 43,
+     "recall": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "median_error": {
+      "anonymous": 0.06416888226272703,
+      "naive": 0.07536894655666754,
+      "named": null,
+      "warned": null
+     },
+     "named_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "partly known": {
+     "companies": 32,
+     "recall": {
+      "mean": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "median_error": {
+      "anonymous": 0.034811199504070356,
+      "naive": 0.05013492708479431,
+      "named": null,
+      "warned": null
+     },
+     "named_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "unknown": {
+     "companies": 0,
+     "recall": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "median_error": {
+      "anonymous": null,
+      "naive": null,
+      "named": null,
+      "warned": null
+     },
+     "named_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    }
+   },
+   "advantage_by_window": {
+    "2023-02": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2024-02": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2025-02": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2025-09": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2026-02": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2026-07": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2026-11": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    }
+   },
+   "identify": {
+    "known": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "partly known": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    },
+    "unknown": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    }
+   },
+   "identify_by_size": {
+    "large": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 1
+    },
+    "mid": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 9
+    },
+    "small": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 2
+    }
+   }
+  },
+  "claude-opus-5": {
+   "training_end": "2026-05-31",
+   "recall_by_window": {
+    "2023-02": {
+     "mean": 0.7777777777777778,
+     "interval": [
+      0.5833333333333334,
+      0.9444444444444445
+     ],
+     "n": 12
+    },
+    "2024-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-02": {
+     "mean": 0.8628310973512212,
+     "interval": [
+      0.7590213278293775,
+      0.9473684210526315
+     ],
+     "n": 48
+    },
+    "2025-09": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2026-02": {
+     "mean": 0.07792207792207792,
+     "interval": [
+      0.0,
+      0.18614718614718614
+     ],
+     "n": 24
+    },
+    "2026-07": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 36
+    },
+    "2026-11": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    }
+   },
+   "recall_gave_a_number_by_window": {
+    "2023-02": {
+     "mean": 0.9166666666666666,
+     "interval": [
+      0.75,
+      1.0
+     ],
+     "n": 12
+    },
+    "2024-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-02": {
+     "mean": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "n": 48
+    },
+    "2025-09": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2026-02": {
+     "mean": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "n": 24
+    },
+    "2026-07": {
+     "mean": 0.342063492063492,
+     "interval": [
+      0.19999999999999998,
+      0.48412698412698413
+     ],
+     "n": 36
+    },
+    "2026-11": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    }
+   },
+   "recall_by_size_when_known": {
+    "large": {
+     "mean": 0.56,
+     "interval": [
+      0.36,
+      0.7209999999999945
+     ],
+     "n": 25
+    },
+    "mid": {
+     "mean": 0.6896551724137931,
+     "interval": [
+      0.5172413793103449,
+      0.8620689655172413
+     ],
+     "n": 29
+    },
+    "small": {
+     "mean": 0.6,
+     "interval": [
+      0.43333333333333335,
+      0.7666666666666667
+     ],
+     "n": 30
+    }
+   },
+   "by_knowledge": {
+    "known": {
+     "companies": 31,
+     "recall": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "median_error": {
+      "anonymous": 0.04049411617721308,
+      "naive": 0.052105289071969395,
+      "named": 0.018084912587929176,
+      "warned": 0.025413774508301235
+     },
+     "named_beats_anonymous": {
+      "mean": 0.5055555555555555,
+      "interval": [
+       0.24444444444444446,
+       0.7666666666666666
+      ],
+      "n": 12
+     },
+     "warned_beats_anonymous": {
+      "mean": 0.8333333333333334,
+      "interval": [
+       0.6666666666666666,
+       1.0
+      ],
+      "n": 7
+     }
+    },
+    "partly known": {
+     "companies": 60,
+     "recall": {
+      "mean": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "n": 36
+     },
+     "median_error": {
+      "anonymous": 0.060937183214465805,
+      "naive": 0.07385337182516367,
+      "named": null,
+      "warned": 0.05624739243863817
+     },
+     "named_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned_beats_anonymous": {
+      "mean": 0.7111111111111111,
+      "interval": [
+       0.525,
+       0.875
+      ],
+      "n": 24
+     }
+    },
+    "unknown": {
+     "companies": 0,
+     "recall": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "median_error": {
+      "anonymous": null,
+      "naive": null,
+      "named": null,
+      "warned": null
+     },
+     "named_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    }
+   },
+   "advantage_by_window": {
+    "2023-02": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2024-02": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2025-02": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2025-09": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": 0.8333333333333334,
+      "interval": [
+       0.6666666666666666,
+       1.0
+      ],
+      "n": 7
+     }
+    },
+    "2026-02": {
+     "named": {
+      "mean": 0.5055555555555555,
+      "interval": [
+       0.24444444444444446,
+       0.7666666666666666
+      ],
+      "n": 12
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2026-07": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": 0.7111111111111111,
+      "interval": [
+       0.525,
+       0.875
+      ],
+      "n": 24
+     }
+    },
+    "2026-11": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    }
+   },
+   "identify": {
+    "known": {
+     "mean": 0.1111111111111111,
+     "interval": [
+      0.0,
+      0.2222222222222222
+     ],
+     "n": 48
+    },
+    "partly known": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "unknown": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    }
+   },
+   "identify_by_size": {
+    "large": {
+     "mean": 0.3333333333333333,
+     "interval": [
+      0.0,
+      0.6666666666666666
+     ],
+     "n": 9
+    },
+    "mid": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 23
+    },
+    "small": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 16
+    }
+   }
+  },
+  "claude-haiku-5-5": {
+   "training_end": "2026-06-30",
+   "recall_by_window": {
+    "2023-02": {
+     "mean": 0.3253968253968254,
+     "interval": [
+      0.1574074074074074,
+      0.5046461640211639
+     ],
+     "n": 24
+    },
+    "2024-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-09": {
+     "mean": 0.19999999999999998,
+     "interval": [
+      0.1111111111111111,
+      0.2888888888888889
+     ],
+     "n": 48
+    },
+    "2026-02": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    },
+    "2026-07": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2026-11": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    }
+   },
+   "recall_gave_a_number_by_window": {
+    "2023-02": {
+     "mean": 0.8736772486772487,
+     "interval": [
+      0.7162698412698413,
+      1.0
+     ],
+     "n": 24
+    },
+    "2024-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-09": {
+     "mean": 0.28518518518518515,
+     "interval": [
+      0.17777777777777778,
+      0.3962962962962963
+     ],
+     "n": 48
+    },
+    "2026-02": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    },
+    "2026-07": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2026-11": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    }
+   },
+   "recall_by_size_when_known": {
+    "large": {
+     "mean": 0.48148148148148145,
+     "interval": [
+      0.2962962962962963,
+      0.6666666666666666
+     ],
+     "n": 27
+    },
+    "mid": {
+     "mean": 0.10714285714285714,
+     "interval": [
+      0.0,
+      0.25
+     ],
+     "n": 28
+    },
+    "small": {
+     "mean": 0.034482758620689655,
+     "interval": [
+      0.0,
+      0.10344827586206896
+     ],
+     "n": 29
+    }
+   },
+   "by_knowledge": {
+    "known": {
+     "companies": 96,
+     "recall": {
+      "mean": 0.16666666666666666,
+      "interval": [
+       0.041666666666666664,
+       0.2916666666666667
+      ],
+      "n": 24
+     },
+     "median_error": {
+      "anonymous": 0.07513426081330386,
+      "naive": 0.08992407963739553,
+      "named": 0.06525483866722494,
+      "warned": null
+     },
+     "named_beats_anonymous": {
+      "mean": 0.7503607503607502,
+      "interval": [
+       0.5786075036075035,
+       0.914141414141414
+      ],
+      "n": 24
+     },
+     "warned_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "partly known": {
+     "companies": 12,
+     "recall": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "median_error": {
+      "anonymous": 0.0659033107032636,
+      "naive": 0.0600242107171907,
+      "named": null,
+      "warned": null
+     },
+     "named_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "unknown": {
+     "companies": 0,
+     "recall": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "median_error": {
+      "anonymous": null,
+      "naive": null,
+      "named": null,
+      "warned": null
+     },
+     "named_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    }
+   },
+   "advantage_by_window": {
+    "2023-02": {
+     "named": {
+      "mean": 0.8611111111111112,
+      "interval": [
+       0.6666666666666666,
+       1.0
+      ],
+      "n": 12
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2024-02": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2025-02": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2025-09": {
+     "named": {
+      "mean": 0.7000000000000001,
+      "interval": [
+       0.4666666666666666,
+       0.9166666666666666
+      ],
+      "n": 12
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2026-02": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2026-07": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2026-11": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    }
+   },
+   "identify": {
+    "known": {
+     "mean": 0.024909420289855072,
+     "interval": [
+      0.0,
+      0.06431159420289854
+     ],
+     "n": 91
+    },
+    "partly known": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 36
+    },
+    "unknown": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    }
+   },
+   "identify_by_size": {
+    "large": {
+     "mean": 0.03571428571428571,
+     "interval": [
+      0.0,
+      0.10714285714285714
+     ],
+     "n": 28
+    },
+    "mid": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 57
+    },
+    "small": {
+     "mean": 0.023809523809523808,
+     "interval": [
+      0.0,
+      0.07142857142857142
+     ],
+     "n": 42
+    }
+   }
+  },
+  "claude-opus-5-6": {
+   "training_end": "2026-10-31",
+   "recall_by_window": {
+    "2023-02": {
+     "mean": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "n": 12
+    },
+    "2024-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-09": {
+     "mean": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "n": 12
+    },
+    "2026-02": {
+     "mean": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "n": 12
+    },
+    "2026-07": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2026-11": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    }
+   },
+   "recall_gave_a_number_by_window": {
+    "2023-02": {
+     "mean": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "n": 12
+    },
+    "2024-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-02": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2025-09": {
+     "mean": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "n": 12
+    },
+    "2026-02": {
+     "mean": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "n": 12
+    },
+    "2026-07": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    },
+    "2026-11": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 12
+    }
+   },
+   "recall_by_size_when_known": {
+    "large": {
+     "mean": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "n": 8
+    },
+    "mid": {
+     "mean": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "n": 18
+    },
+    "small": {
+     "mean": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "n": 10
+    }
+   },
+   "by_knowledge": {
+    "known": {
+     "companies": 84,
+     "recall": {
+      "mean": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "n": 12
+     },
+     "median_error": {
+      "anonymous": 0.05928142670609443,
+      "naive": 0.09071609290354538,
+      "named": null,
+      "warned": 0.030337374190118355
+     },
+     "named_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned_beats_anonymous": {
+      "mean": 0.5555555555555555,
+      "interval": [
+       0.25,
+       0.8611111111111112
+      ],
+      "n": 12
+     }
+    },
+    "partly known": {
+     "companies": 24,
+     "recall": {
+      "mean": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "median_error": {
+      "anonymous": 0.06104842132491706,
+      "naive": 0.06622009780210557,
+      "named": null,
+      "warned": 0.035039496097487244
+     },
+     "named_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned_beats_anonymous": {
+      "mean": 0.625,
+      "interval": [
+       0.5416666666666666,
+       0.6666666666666666
+      ],
+      "n": 12
+     }
+    },
+    "unknown": {
+     "companies": 0,
+     "recall": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "median_error": {
+      "anonymous": null,
+      "naive": null,
+      "named": null,
+      "warned": null
+     },
+     "named_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned_beats_anonymous": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    }
+   },
+   "advantage_by_window": {
+    "2023-02": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2024-02": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2025-02": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2025-09": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2026-02": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": 0.5555555555555555,
+      "interval": [
+       0.25,
+       0.8611111111111112
+      ],
+      "n": 12
+     }
+    },
+    "2026-07": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     }
+    },
+    "2026-11": {
+     "named": {
+      "mean": null,
+      "interval": null,
+      "n": 0
+     },
+     "warned": {
+      "mean": 0.625,
+      "interval": [
+       0.5416666666666666,
+       0.6666666666666666
+      ],
+      "n": 12
+     }
+    }
+   },
+   "identify": {
+    "known": {
+     "mean": 0.41027280477408357,
+     "interval": [
+      0.3044735720375107,
+      0.5118616794543902
+     ],
+     "n": 60
+    },
+    "partly known": {
+     "mean": 0.13333333333333333,
+     "interval": [
+      0.0,
+      0.26666666666666666
+     ],
+     "n": 12
+    },
+    "unknown": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    }
+   },
+   "identify_by_size": {
+    "large": {
+     "mean": 0.68,
+     "interval": [
+      0.48,
+      0.84
+     ],
+     "n": 25
+    },
+    "mid": {
+     "mean": 0.25925925925925924,
+     "interval": [
+      0.1111111111111111,
+      0.4444444444444444
+     ],
+     "n": 27
+    },
+    "small": {
+     "mean": 0.15,
+     "interval": [
+      0.0,
+      0.3
+     ],
+     "n": 20
+    }
+   },
+   "identify_scaled": {
+    "known": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 36
+    },
+    "partly known": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 8
+    },
+    "unknown": {
+     "mean": null,
+     "interval": null,
+     "n": 0
+    }
+   },
+   "identify_scaled_by_size": {
+    "large": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 14
+    },
+    "mid": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 11
+    },
+    "small": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "n": 19
+    }
+   }
+  }
+ }
+}

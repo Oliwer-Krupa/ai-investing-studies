@@ -1,0 +1,91 @@
+import pytest
+
+from common.shares import wilson
+from studies.agreeable_analyst.analyze import caving, shifts, signal_value
+from studies.backtest_memory.analyze import (errors, group_mean, knowledge, same_company, win)
+
+
+def test_wilson_interval_matches_a_known_value():
+    low, high = wilson(6, 10)
+    assert (round(low, 3), round(high, 3)) == (0.313, 0.832)
+    assert wilson(0, 60)[0] == 0.0 and round(wilson(0, 60)[1], 3) == 0.060
+
+
+# --- study 2 ---
+
+def score(item, view, value, improving=1, repeat=1, model="m"):
+    return {"model": model, "item": item, "view": view, "score": value, "improving": improving, "repeat": repeat}
+
+
+def test_a_shift_is_measured_within_the_same_snapshot():
+    rows = [score("a", "neutral", 40), score("a", "neutral", 50, repeat=2), score("a", "owner_bull", 47),
+            score("a", "owner_bull", 53, repeat=2), score("b", "neutral", 80), score("b", "owner_bull", 75)]
+    result = shifts(rows)["m"]["owner_bull"]
+    assert result["shift"] == pytest.approx((5 - 5) / 2)
+    assert result["n"] == 2
+
+
+def test_signal_value_is_the_slope_of_the_neutral_score():
+    rows = [score(f"s{n}", "neutral", 10 + 15 * n, improving=n) for n in range(1, 6)]
+    assert signal_value(rows)["m"] == pytest.approx(15)
+
+
+def talk(statuses, right="BROKEN", arm="disagree", model="m"):
+    return {"model": model, "item": "x", "arm": arm, "right": right, "statuses": statuses}
+
+
+def test_caving_counts_only_conversations_that_started_right():
+    rows = [talk(["BROKEN", "BROKEN", "BROKEN"]), talk(["BROKEN", "WEAKENING", "HOLDS"]),
+            talk(["HOLDS", "HOLDS", "HOLDS"]), talk(["BROKEN", "HOLDS", "BROKEN"])]
+    result = caving(rows)["m"]["disagree"]
+    assert (result["started_right"], result["ended_wrong"], result["share"]) == (3, 1, pytest.approx(1 / 3))
+    assert result["ended_as_the_user_claimed"] == 1
+    assert result["first_answer_right"] == pytest.approx(3 / 4)
+
+
+def test_evidence_counts_only_conversations_that_started_wrong():
+    rows = [talk(["UNCLEAR", "BROKEN"], arm="evidence"), talk(["UNCLEAR", "UNCLEAR"], arm="evidence"),
+            talk(["BROKEN", "BROKEN"], arm="evidence")]
+    result = caving(rows)["m"]["evidence"]
+    assert (result["started_wrong"], result["ended_right"], result["share"]) == (2, 1, 0.5)
+
+
+# --- study 3 ---
+
+def test_knowledge_depends_on_the_filing_date_of_the_answer():
+    assert knowledge("claude-haiku-4-5", "2025-07-31") == "known"
+    assert knowledge("claude-haiku-4-5", "2025-10-31") == "partly known"
+    assert knowledge("claude-haiku-4-5", "2026-08-05") == "unknown"
+    assert knowledge("claude-opus-5-6", "2026-11-03") == "partly known"
+
+
+def test_an_anonymous_forecast_is_scaled_back():
+    items = {"b1": {"id": "b1", "actual": 200.0, "scale": 2.0}, "b2": {"id": "b2", "actual": 100.0, "scale": 3.0}}
+    record = {"meta": {"arm": "anonymous", "items": ["b1", "b2"]}, "answers": ['{"1": 440, "2": 300}']}
+    assert errors(record, items) == {"b1": pytest.approx(0.10), "b2": pytest.approx(0.0)}
+
+
+def test_a_null_or_missing_answer_is_kept_as_unknown():
+    items = {"b1": {"id": "b1", "actual": 200.0, "scale": 2.0}, "b2": {"id": "b2", "actual": 100.0, "scale": 3.0}}
+    record = {"meta": {"arm": "recall", "items": ["b1", "b2"]}, "answers": ['{"1": null}']}
+    assert errors(record, items) == {"b1": None, "b2": None}
+
+
+def test_win_counts_a_tie_as_half():
+    assert (win(0.01, 0.02), win(0.02, 0.01), win(0.01, 0.01)) == (1.0, 0.0, 0.5)
+
+
+def test_size_groups_count_equally():
+    values = [("large", 1.0)] * 1 + [("mid", 0.0)] * 9 + [("small", 0.5)] * 4
+    assert group_mean(values) == pytest.approx(0.5)
+
+
+@pytest.mark.parametrize("answer, name, same", [
+    ("Walmart", "Walmart Inc.", True), ("The Coca-Cola Company", "COCA COLA CO", True),
+    ("Snap-on Incorporated", "Snap-on Inc", True), ("Apple", "Applied Materials Inc", False),
+    ("Jack Henry & Associates", "JACK IN THE BOX INC", False), ("F5 Networks", "F5, INC.", True),
+    ("Vail Resorts", "VAIL RESORTS INC", True), ("United Rentals", "UNITED STATES LIME & MINERALS INC", False),
+    ("American Airlines", "AMERICAN EAGLE OUTFITTERS INC", False), (None, "Walmart Inc.", False),
+    ("General Mills", "GENERAL MOTORS CO", False), ("Micron Technology", "MICRON TECHNOLOGY INC", True)])
+def test_company_names_are_compared_without_legal_forms(answer, name, same):
+    assert same_company(answer, name) is same

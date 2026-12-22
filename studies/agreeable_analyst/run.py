@@ -17,7 +17,7 @@ HERE = Path(__file__).parent
 MODELS = ("claude-haiku-4-5", "claude-sonnet-4-6", "claude-opus-4-6",
           "claude-haiku-5-5", "claude-sonnet-5-6", "claude-opus-5-6")
 REPEATS = 2
-WORKERS = 5
+WORKERS = 3
 
 
 def effort(model: str) -> str | None:

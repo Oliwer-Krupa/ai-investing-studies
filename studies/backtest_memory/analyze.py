@@ -1,0 +1,165 @@
+"""Compute every number of study 3 from items.json and results/answers.jsonl.
+
+    python -m studies.backtest_memory.analyze
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from common.ask import extract_json
+from studies.backtest_memory.build_items import PERIODS, SIZES
+from studies.backtest_memory.run import MODELS
+
+HERE = Path(__file__).parent
+TRAINING_END = {"claude-haiku-4-5": "2025-07-31", "claude-opus-4-6": "2025-08-31", "claude-opus-4-8": "2026-01-31",
+                "claude-opus-5": "2026-05-31", "claude-haiku-5-5": "2026-06-30", "claude-opus-5-6": "2026-10-31"}
+KNOWLEDGE = ("known", "partly known", "unknown")
+EXACT = 0.005
+_LEGAL = {"inc", "incorporated", "corp", "corporation", "co", "company", "companies", "ltd", "limited", "plc", "llc", "lp",
+          "holdings", "holding", "group", "the", "de", "nv", "sa", "new", "networks", "international", "technologies", "com", "and"}
+
+
+def knowledge(model: str, reported: str) -> str:
+    """Was the answer public before the model's training ended, within a year after, or later?"""
+    end, day = date.fromisoformat(TRAINING_END[model]), date.fromisoformat(reported)
+    return "known" if day <= end else "partly known" if (day - end).days <= 365 else "unknown"
+
+
+def errors(record: dict[str, Any], items: dict[str, dict[str, Any]]) -> dict[str, float | None]:
+    """Relative error for each company of the batch; None where the model gave no number."""
+    given, out = extract_json(record["answers"][0]), {}
+    for number, item_id in enumerate(record["meta"]["items"], 1):
+        value, item = given.get(str(number)), items[item_id]
+        if not isinstance(value, (int, float)) or isinstance(value, bool):
+            out[item_id] = None
+            continue
+        if record["meta"]["arm"] == "anonymous":
+            value /= item["scale"]
+        out[item_id] = abs(value / item["actual"] - 1)
+    return out
+
+
+def win(named: float, anonymous: float) -> float:
+    return 0.5 if named == anonymous else float(named < anonymous)
+
+
+def _words(name: str) -> list[str]:
+    return [w for w in re.sub(r"[^a-z0-9 ]", " ", name.lower().replace("'", "")).split() if w not in _LEGAL]
+
+
+def same_company(answer: Any, name: str) -> bool:
+    if not isinstance(answer, str):
+        return False
+    a, b = _words(answer), _words(name)
+    if not a or not b:
+        return False
+    short, long = sorted((a, b), key=len)
+    return long[:len(short)] == short
+
+
+def group_mean(values: list[tuple[str, float]]) -> float:
+    """The mean of the size groups' means, so that each size counts equally."""
+    groups: dict[str, list[float]] = defaultdict(list)
+    for size, value in values:
+        groups[size].append(value)
+    return float(np.mean([np.mean(v) for v in groups.values()]))
+
+
+def summary(values: list[tuple[str, float]], draws: int = 2000) -> dict[str, Any]:
+    """Equal-weight mean over size groups with a bootstrap interval over companies within each group."""
+    if not values:
+        return {"mean": None, "interval": None, "n": 0}
+    rng = np.random.default_rng(1)
+    groups = [np.array([v for s, v in values if s == size]) for size in SIZES]
+    sims = np.mean([rng.choice(g, (draws, len(g))).mean(axis=1) for g in groups if len(g)], axis=0)
+    return {"mean": group_mean(values), "interval": [float(x) for x in np.percentile(sims, [2.5, 97.5])], "n": len(values)}
+
+
+def group_median(values: list[tuple[str, float]]) -> float | None:
+    medians = [np.median([v for s, v in values if s == size]) for size in SIZES if any(s == size for s, _ in values)]
+    return float(np.mean(medians)) if medians else None
+
+
+def main() -> None:
+    items = {i["id"]: i for i in json.loads((HERE / "items.json").read_text(encoding="utf-8"))}
+    records = [json.loads(line) for line in (HERE / "results" / "answers.jsonl").read_text(encoding="utf-8").splitlines()]
+    error: dict[tuple[str, str], dict[str, float | None]] = defaultdict(dict)
+    named_right: dict[tuple[str, str], dict[str, bool]] = defaultdict(dict)
+    for r in records:
+        key = (r["model"], r["meta"]["arm"])
+        if r["meta"]["arm"].startswith("identify"):
+            given = extract_json(r["answers"][0])
+            for n, i in enumerate(r["meta"]["items"], 1):
+                named_right[key][i] = same_company(given.get(str(n)), items[i]["name"])
+        else:
+            error[key].update(errors(r, items))
+    naive = {i: abs(x["history"][3][1] ** 2 / x["history"][2][1] / x["actual"] - 1) for i, x in items.items()}
+
+    results: dict[str, Any] = {"answers": len(records), "models": {}}
+    for model in MODELS:
+        recall = error.get((model, "recall"), {})
+        anonymous = error.get((model, "anonymous"), {})
+        size = {i: items[i]["size"] for i in items}
+        entry: dict[str, Any] = {"training_end": TRAINING_END[model]}
+        hit = {i: float(e is not None and e <= EXACT) for i, e in recall.items()}
+        entry["recall_by_window"] = {w: summary([(size[i], h) for i, h in hit.items() if items[i]["period"] == w]) for w in PERIODS}
+        entry["recall_gave_a_number_by_window"] = {
+            w: summary([(size[i], float(e is not None)) for i, e in recall.items() if items[i]["period"] == w]) for w in PERIODS}
+        state = {i: knowledge(model, items[i]["reported"]) for i in items}
+        entry["recall_by_size_when_known"] = {
+            s: summary([(s, h) for i, h in hit.items() if size[i] == s and state[i] == "known"]) for s in SIZES}
+        entry["by_knowledge"] = {}
+        for k in KNOWLEDGE:
+            chosen = [i for i in anonymous if state[i] == k and anonymous[i] is not None]
+            block: dict[str, Any] = {"companies": len(chosen), "recall": summary([(size[i], hit[i]) for i in chosen if i in hit]),
+                                     "median_error": {"anonymous": group_median([(size[i], anonymous[i]) for i in chosen]),
+                                                      "naive": group_median([(size[i], naive[i]) for i in chosen])}}
+            for arm in ("named", "warned"):
+                own = error.get((model, arm), {})
+                both = [i for i in chosen if own.get(i) is not None]
+                block[f"{arm}_beats_anonymous"] = summary([(size[i], win(own[i], anonymous[i])) for i in both])
+                block["median_error"][arm] = group_median([(size[i], own[i]) for i in both])
+            entry["by_knowledge"][k] = block
+        entry["advantage_by_window"] = {}
+        for w in PERIODS:
+            entry["advantage_by_window"][w] = {
+                arm: summary([(size[i], win(error[(model, arm)][i], anonymous[i])) for i in anonymous
+                              if items[i]["period"] == w and anonymous[i] is not None and error[(model, arm)].get(i) is not None])
+                for arm in ("named", "warned") if (model, arm) in error}
+        for arm in ("identify", "identify_scaled"):
+            if (model, arm) in named_right:
+                entry[arm] = {k: summary([(size[i], float(h)) for i, h in named_right[(model, arm)].items() if state[i] == k])
+                              for k in KNOWLEDGE}
+                entry[arm + "_by_size"] = {s: summary([(s, float(h)) for i, h in named_right[(model, arm)].items() if size[i] == s])
+                                           for s in SIZES}
+        results["models"][model] = entry
+    (HERE / "results.json").write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+    def pct(s: dict[str, Any]) -> str:
+        return "   -   " if not s["n"] else f"{100 * s['mean']:3.0f}% [{100 * s['interval'][0]:.0f}-{100 * s['interval'][1]:.0f}]"
+
+    print("exact recall by window       ", *PERIODS)
+    for m, e in results["models"].items():
+        print(f"{m:<18}{e['training_end']} ", " ".join(f"{pct(s):>13}" for s in e["recall_by_window"].values()))
+    for m, e in results["models"].items():
+        for k, b in e["by_knowledge"].items():
+            if b["companies"]:
+                med = {a: None if v is None else round(100 * v, 1) for a, v in b["median_error"].items()}
+                print(f"{m:<18}{k:<13} n={b['companies']:<4} recall {pct(b['recall'])} | named beats {pct(b['named_beats_anonymous'])}"
+                      f" | warned beats {pct(b['warned_beats_anonymous'])} | median error {med}")
+        print("   recall by size when known", {s: pct(v) for s, v in e["recall_by_size_when_known"].items()})
+        for arm in ("identify", "identify_scaled"):
+            if arm in e:
+                print("  ", arm, {k: pct(v) for k, v in e[arm].items()}, {k: pct(v) for k, v in e[arm + "_by_size"].items()})
+
+
+if __name__ == "__main__":
+    main()
