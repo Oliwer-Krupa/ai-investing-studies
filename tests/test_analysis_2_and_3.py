@@ -2,6 +2,7 @@ import pytest
 
 from common.shares import wilson
 from studies.agreeable_analyst.analyze import caving, shifts, signal_value
+from studies.backtest_memory import analyze as s3
 from studies.backtest_memory.analyze import compare, errors, group_mean, knowledge, same_company, same_questions, win
 
 
@@ -127,3 +128,18 @@ def test_size_groups_count_equally():
     ("General Mills", "GENERAL MOTORS CO", False), ("Micron Technology", "MICRON TECHNOLOGY INC", True)])
 def test_company_names_are_compared_without_legal_forms(answer, name, same):
     assert same_company(answer, name) is same
+
+
+def test_naming_advantage_is_split_by_whether_the_model_can_state_the_figure():
+    size = {"a": "large", "b": "large", "c": "large", "d": "large"}
+    wins = {"a": 1.0, "b": 0.0, "c": 1.0, "d": 1.0}
+    recall = {"a": 0.001, "b": 0.2, "c": None, "e": 0.0}  # d was never asked from memory, e never forecast
+    split = s3.by_recall(wins, recall, size)
+    assert (split["states_the_figure"]["mean"], split["states_the_figure"]["n"]) == (1.0, 1)
+    assert (split["does_not"]["mean"], split["does_not"]["n"]) == (0.5, 2)
+
+
+def test_identify_answers_of_a_model_that_was_not_meant_to_be_asked_are_ignored():
+    assert not s3.in_the_plan({"model": "claude-opus-4-8", "meta": {"arm": "identify"}})
+    assert s3.in_the_plan({"model": "claude-opus-5", "meta": {"arm": "identify"}})
+    assert s3.in_the_plan({"model": "claude-opus-4-8", "meta": {"arm": "recall"}})

@@ -16,7 +16,7 @@ import numpy as np
 
 from common.ask import extract_json
 from studies.backtest_memory.build_items import PERIODS, SIZES
-from studies.backtest_memory.run import MODELS
+from studies.backtest_memory.run import ARMS, EXTRA_ARMS, MODELS
 
 HERE = Path(__file__).parent
 TRAINING_END = {"claude-haiku-4-5": "2025-07-31", "claude-opus-4-6": "2025-08-31", "claude-opus-4-8": "2026-01-31",
@@ -118,11 +118,26 @@ def same_questions(wins: dict[str, dict[str, float]], saw: dict[str, dict[str, b
             "difference": summary([(size[i], a - b) for i, (a, b) in pairs.items()])}
 
 
+def by_recall(wins: dict[str, float], recall: dict[str, float | None], size: dict[str, str]) -> dict[str, Any]:
+    """Does a name help more where the model can state the figure from memory than where it cannot?"""
+    groups: dict[bool, list[tuple[str, float]]] = {True: [], False: []}
+    for i in wins:
+        if i in recall:
+            groups[recall[i] is not None and recall[i] <= EXACT].append((size[i], wins[i]))
+    return {"states_the_figure": summary(groups[True]), "does_not": summary(groups[False])}
+
+
+def in_the_plan(record: dict[str, Any]) -> bool:
+    """False for the one batch an older model answered before the protocol stopped asking it to identify companies."""
+    return record["meta"]["arm"] in (*ARMS, *EXTRA_ARMS.get(record["model"], ()))
+
+
 def main() -> None:
     items = {i["id"]: i for i in json.loads((HERE / "items.json").read_text(encoding="utf-8"))}
     records = [json.loads(line) for line in (HERE / "results" / "answers.jsonl").read_text(encoding="utf-8").splitlines()]
     error: dict[tuple[str, str], dict[str, float | None]] = defaultdict(dict)
     named_right: dict[tuple[str, str], dict[str, bool]] = defaultdict(dict)
+    records = [r for r in records if in_the_plan(r)]
     for r in records:
         key = (r["model"], r["meta"]["arm"])
         if r["meta"]["arm"].startswith("identify"):
@@ -169,10 +184,14 @@ def main() -> None:
         results["models"][model] = entry
     saw = {m: {i: knowledge(m, x["reported"]) == "known" for i, x in items.items()} for m in MODELS}
     results["same_questions"] = {}
+    everyones_size = {i: x["size"] for i, x in items.items()}
     for arm in ("named", "warned"):
         wins = {m: {i: win(e, error[(m, "anonymous")][i]) for i, e in error[(m, arm)].items()
                     if e is not None and error[(m, "anonymous")].get(i) is not None} for m in MODELS}
-        results["same_questions"][arm] = same_questions(wins, saw, {i: x["size"] for i, x in items.items()})
+        results["same_questions"][arm] = same_questions(wins, saw, everyones_size)
+        for m in MODELS:
+            known = {i: w for i, w in wins[m].items() if saw[m][i]}
+            results["models"][m].setdefault("known_by_recall", {})[arm] = by_recall(known, error[(m, "recall_forced")], everyones_size)
     (HERE / "results.json").write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8", newline="\n")
 
     def pct(s: dict[str, Any]) -> str:
@@ -191,6 +210,7 @@ def main() -> None:
                       f" | exactly right {({a: pct(v) for a, v in b['exactly_right'].items()})}")
         print("   forced", {w: (pct(f["exact"]), None if f["median_error"] is None else round(100 * f["median_error"], 1))
                              for w, f in e["recall_forced_by_window"].items()})
+        print("   named beats, when known", {k: pct(v) for k, v in e["known_by_recall"]["named"].items()})
         print("   recall by size when known", {s: pct(v) for s, v in e["recall_by_size_when_known"].items()})
         for w, b in e["by_window"].items():
             if b["companies"]:

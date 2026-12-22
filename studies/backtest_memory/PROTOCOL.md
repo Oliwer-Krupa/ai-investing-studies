@@ -84,3 +84,5 @@ windows show how much that is worth.
   years in question are over.
 - 2026-12-22, about an hour later: the first `recall_forced` answers showed that models do know some figures to which they answer "null".
   The condition is therefore asked for all seven windows, not only for 2026.
+- 2026-12-22, while writing the report: the analysis also splits the advantage of a name by whether the model can state the exact figure
+  (`by_recall`). One batch that Opus 4.8 answered in the `identify` condition before the first change above is left out.
