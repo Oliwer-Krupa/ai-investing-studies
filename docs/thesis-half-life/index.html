@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The half-life of an investment thesis</title>
+<meta name="description" content="How long eight common reasons to own a stock stay true, in 4,148 US companies.">
+<link rel="canonical" href="https://oliwer-krupa.github.io/ai-investing-studies/thesis-half-life/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The half-life of an investment thesis">
+<meta property="og:description" content="How long eight common reasons to own a stock stay true, in 4,148 US companies.">
+<meta property="og:url" content="https://oliwer-krupa.github.io/ai-investing-studies/thesis-half-life/">
+<meta property="og:image" content="https://oliwer-krupa.github.io/ai-investing-studies/thesis-half-life/half_life.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%230e3d7e'/><circle cx='5' cy='5' r='2' fill='white'/><circle cx='11' cy='5' r='2' fill='white'/><circle cx='5' cy='11' r='2' fill='white'/><circle cx='11' cy='11' r='1.6' fill='none' stroke='white' stroke-opacity='.6'/></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="article">
+<header>
+<a class="home" href="../">AI and investing studies</a>
+<nav>
+<a href="../guess/">Guess the odds</a>
+<a href="../thesis-half-life/">Theses</a>
+<a href="../backtest-memory/">Backtests</a>
+<a href="../agreeable-analyst/">Agreement</a>
+<a href="https://github.com/Oliwer-Krupa/ai-investing-studies">Code and data</a>
+</nav>
+</header>
+<main>
+<article><h1>The half-life of an investment thesis</h1><p><strong>How long does a reason to own a stock stay true?</strong> Eight common ones, checked against every annual report filed in machine-readable form with the SEC:
+4,148 US-listed companies, fiscal years 2010 to 2025, including the ones that no longer exist.</p>
+<p><img alt="Share of theses still unbroken after each year" src="half_life.png" /></p>
+<h2 id="what-the-data-say">What the data say</h2>
+<p>Take all company-years in which a thesis was true. In how many has it stayed true <strong>every year</strong> since?</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Thesis</th>
+<th>1 year</th>
+<th>2 years</th>
+<th>3 years</th>
+<th>5 years</th>
+<th>10 years</th>
+<th>Half are broken within</th>
+<th>For comparison: true in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue grows at least 20% a year</td>
+<td>42%</td>
+<td>18%</td>
+<td>11%</td>
+<td>4%</td>
+<td>0.4%</td>
+<td><strong>1 year</strong></td>
+<td>22%</td>
+</tr>
+<tr>
+<td>Operating margin keeps expanding</td>
+<td>50%</td>
+<td>24%</td>
+<td>11%</td>
+<td>3%</td>
+<td>0%</td>
+<td><strong>1 year</strong></td>
+<td>52%</td>
+</tr>
+<tr>
+<td>Revenue grows at least 10% a year</td>
+<td>55%</td>
+<td>29%</td>
+<td>19%</td>
+<td>9%</td>
+<td>3%</td>
+<td><strong>2 years</strong></td>
+<td>40%</td>
+</tr>
+<tr>
+<td>Revenue keeps growing at all</td>
+<td>76%</td>
+<td>58%</td>
+<td>46%</td>
+<td>30%</td>
+<td>12%</td>
+<td><strong>3 years</strong></td>
+<td>72%</td>
+</tr>
+<tr>
+<td>Operating margin stays at 20% or more</td>
+<td>76%</td>
+<td>62%</td>
+<td>53%</td>
+<td>41%</td>
+<td>26%</td>
+<td><strong>4 years</strong></td>
+<td>14%</td>
+</tr>
+<tr>
+<td>It generates free cash flow</td>
+<td>88%</td>
+<td>80%</td>
+<td>74%</td>
+<td>66%</td>
+<td>50%</td>
+<td><strong>10 years</strong> (6 at worst)</td>
+<td>76%</td>
+</tr>
+<tr>
+<td>It makes an operating profit</td>
+<td>90%</td>
+<td>82%</td>
+<td>77%</td>
+<td>67%</td>
+<td>50%</td>
+<td><strong>over 10 years</strong> (6 at worst)</td>
+<td>77%</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Half are broken within" is the half-life: the first year in which fewer than half are unbroken. The last column is the share of <em>all</em> company-years in which the thesis is true. "At worst" counts every company that stopped reporting as a broken thesis
+(more <a href="#does-it-hold-up">below</a>). 95% intervals are about ±1 to ±5 points and are in <a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/results.json">results.json</a>.</p>
+<ul>
+<li><strong>Fast growth rarely lasts, but it does mean something.</strong> A company that has just grown 20% is almost twice as likely as an average one to do it next year (42%
+  against 22%). It is still more likely not to.</li>
+<li><strong>One slow year is not the whole story, and forgiving it changes little.</strong> Ask instead whether revenue grew 20% a year <em>on average</em>: 26% of fast growers manage it over the next
+  three years, 23% over five and 11% over ten (any company: 12%, 8% and 4%).</li>
+<li><strong>"Margins keep expanding" is a coin flip.</strong> 50%, 24%, 11%: a fair coin gives 50%, 25%, 12.5%. The margin rises next year in 50% of cases when it has just
+  risen, and in 53% when it has just fallen.</li>
+<li><strong>When fast growth ends, it rarely comes straight back.</strong> After growth drops below 20%, 14% of companies are back above it a year later. 40% manage it
+  at least once within three years.</li>
+<li><strong>A long record of growth helps less than it seems.</strong> Among companies with three straight years of 20% growth, 38% deliver a fourth.</li>
+<li><strong>A long record of quality helps a lot.</strong> A company in its first year with a 20% margin keeps it next year 61% of the time. After five or more
+  years, 88% of the time.</li>
+<li><strong>Losses are sticky.</strong> Of companies with an operating loss, 45% make an operating profit in at least one of the next two years.</li>
+</ul>
+<p>The practical reading: a growth thesis should come with a plan for the day it breaks, because that day is usually near. That is a statement about how companies
+behave, not advice about any stock. A thesis can break and the shares can still do well.</p>
+<h2 id="expectations-and-which-were-wrong">Expectations, and which were wrong</h2>
+<p><a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/PROTOCOL.md">The protocol</a> lists seven expectations, written down before anything was computed.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Expectation</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fewer than half of fast growers repeat 20% the next year</td>
+<td>Right: 42%</td>
+</tr>
+<tr>
+<td>High margin, profit and cash theses have a half-life of at least 5 years</td>
+<td><strong>Wrong for the margin</strong>: 4 years. Right for the other two</td>
+</tr>
+<tr>
+<td>Expanding margins are the most fragile, close to a coin flip</td>
+<td>Half right: a coin flip, but 20% growth breaks even faster</td>
+</tr>
+<tr>
+<td>A longer record raises the odds, but 20% growth stays under 75% after three years</td>
+<td><strong>Partly wrong</strong>: 38% after three years, but the odds first fall in year two (24%)</td>
+</tr>
+<tr>
+<td>After 20% growth breaks, fewer than a third are back a year later</td>
+<td>Right: 14%</td>
+</tr>
+<tr>
+<td>Fewer than half of loss-makers turn a profit within two years</td>
+<td>Right: 45%</td>
+</tr>
+<tr>
+<td>AI models overestimate how long growth theses last (see below)</td>
+<td><strong>Wrong</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="does-it-hold-up">Does it hold up?</h2>
+<p>The picture is the same in every check listed in advance (only companies above $1B revenue, financial companies included, start years before and after 2017, only the first
+year of a streak, 2020-2021 left out): growth and margin-expansion theses go first, then "revenue grows" and high margins, and profit and cash last longest. Two things move:</p>
+<ul>
+<li>Large companies (revenue above $1B) are steadier in profit and cash, but repeat 20% growth even less often: 34%.</li>
+<li>Counting only the <strong>first</strong> year of a streak makes every thesis but margin expansion look more fragile. For example, the 20% margin falls to a half-life of 2 years.</li>
+</ul>
+<p>9% of fast-growth and 19% of profit observations end because the company stopped reporting: acquired, bankrupt or gone private. The main table leaves them out from
+that point on. If every one of them counted as a broken thesis, the half-life of profit and cash would drop to 6 years. The growth rows would not change.</p>
+<p>40 random company-years were also checked against the text of the reports. Revenue matched in 40 and operating income in 40 (two companies looked up by hand, the rest by
+<a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/verify_sample.py">script</a>; <a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/verified_sample.csv">the list</a>). In 91% of cases the next report repeats the same revenue to within 0.1%.</p>
+<h2 id="do-ai-models-know-this">Do AI models know this?</h2>
+<p>Three Claude models were asked the same questions in words, with no tools and no data, ten times each. The expectation was that they overestimate how long growth lasts. <strong>They do not.</strong> Opus 5.6
+is within two points of the truth on five of the ten questions, and misses by 4 points on average. Tables of such base rates have been published before, so
+the models may have read some.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Data</th>
+<th>Opus 5.6</th>
+<th>Sonnet 5.6</th>
+<th>Haiku 5.5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20% growth repeats next year</td>
+<td><strong>42%</strong></td>
+<td>42%</td>
+<td>43%</td>
+<td>38%</td>
+</tr>
+<tr>
+<td>20% growth in each of the next 3 years</td>
+<td><strong>11%</strong></td>
+<td>11%</td>
+<td>18%</td>
+<td>14%</td>
+</tr>
+<tr>
+<td>Back at 20% a year after falling below</td>
+<td><strong>14%</strong></td>
+<td>21%</td>
+<td>15%</td>
+<td>16%</td>
+</tr>
+<tr>
+<td>Revenue grows in each of the next 5 years</td>
+<td><strong>30%</strong></td>
+<td>32%</td>
+<td>33%</td>
+<td>18%</td>
+</tr>
+<tr>
+<td>20% margin kept for 5 years</td>
+<td><strong>41%</strong></td>
+<td>54%</td>
+<td>67%</td>
+<td>45%</td>
+</tr>
+<tr>
+<td>Margin expands again next year</td>
+<td><strong>50%</strong></td>
+<td>48%</td>
+<td>45%</td>
+<td>42%</td>
+</tr>
+<tr>
+<td>Margin expands 3 more years in a row</td>
+<td><strong>11%</strong></td>
+<td>11%</td>
+<td>13%</td>
+<td>12%</td>
+</tr>
+<tr>
+<td>Operating profit in each of the next 5 years</td>
+<td><strong>67%</strong></td>
+<td>67%</td>
+<td>81%</td>
+<td>60%</td>
+</tr>
+<tr>
+<td>Free cash flow in each of the next 5 years</td>
+<td><strong>66%</strong></td>
+<td>53%</td>
+<td>65%</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>Operating loss turns to profit within 2 years</td>
+<td><strong>45%</strong></td>
+<td>39%</td>
+<td>46%</td>
+<td>49%</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Median of ten answers; <a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/intuition.json">the exact questions and ranges</a>.) The one consistent mistake: all three think that high margins last longer than they do.
+So a useful question for an AI model may be "how often does this kind of thesis hold?", not only "does it hold for my company?".</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>No prices, so nothing about returns.</li>
+<li>Growth includes acquisitions. Currency and inflation are not removed.</li>
+<li>About one company in six never tags operating income, so it is missing from the margin and profit rows. Companies that do not tag capital spending are missing from
+  the cash row.</li>
+<li>The company's own fiscal year is the clock. A thesis checked every quarter would break sooner.</li>
+<li>Machine-readable reports start in 2009-2011, so this is one period with one pandemic and one inflation wave.</li>
+</ul>
+<h2 id="earlier-work">Earlier work</h2>
+<p>Michael Mauboussin's <em>The Base Rate Book</em> (Credit Suisse, 2016) is the classic source: growth rates of the 1,000 largest companies in the world, 1950-2015, adjusted for
+inflation. It shows how widely growth rates spread over 1, 3, 5 and 10 years. This study asks a narrower question that a shareholder faces every year, "is my reason still true?", for about 4,000
+US companies in recent years, and adds margins, cash flow, turnarounds and what happens after the break. Chan, Karceski and Lakonishok, <em>The Level and Persistence of Growth Rates</em> (Journal of
+Finance, 2003), found some persistence in sales growth and almost none in earnings growth.</p>
+<h2 id="run-it">Run it</h2>
+<pre><code>uv sync
+uv run python -m studies.thesis_half_life.analyze      # 25 seconds, from data/panel.csv.gz
+uv run python -m studies.thesis_half_life.charts
+</code></pre>
+<p>To rebuild the panel from the SEC's archives (3 GB), see <a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/common/build_panel.py">common/build_panel.py</a>.</p></article>
+</main>
+<footer>
+<p>The studies were planned, run and written up with Claude Code. Every protocol, raw answer and script is in <a href="https://github.com/Oliwer-Krupa/ai-investing-studies">the repository</a>,
+so you can check them. Nothing here is investment advice.</p>
+</footer>
+</body>
+</html>

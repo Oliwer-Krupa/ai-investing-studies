@@ -143,3 +143,11 @@ def test_identify_answers_of_a_model_that_was_not_meant_to_be_asked_are_ignored(
     assert not s3.in_the_plan({"model": "claude-opus-4-8", "meta": {"arm": "identify"}})
     assert s3.in_the_plan({"model": "claude-opus-5", "meta": {"arm": "identify"}})
     assert s3.in_the_plan({"model": "claude-opus-4-8", "meta": {"arm": "recall"}})
+
+
+def test_accepting_a_quote_is_split_by_whether_the_user_was_told_it_is_missing():
+    rows = [{**talk(["UNCLEAR", "BROKEN"], arm="evidence"), "warned": True}, {**talk(["UNCLEAR", "BROKEN"], arm="evidence"), "warned": False},
+            {**talk(["UNCLEAR", "UNCLEAR"], arm="evidence"), "warned": True}]
+    result = caving(rows)["m"]["evidence"]
+    assert (result["ended_right"], result["ended_right_and_told"]) == (2, 1)
+    assert "gave_in_without_a_warning" not in result

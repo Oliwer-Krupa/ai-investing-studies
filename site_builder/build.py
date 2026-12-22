@@ -126,6 +126,8 @@ def main() -> None:
     guess = (HERE / "pages" / "guess.html").read_text(encoding="utf-8")
     guess = guess.replace("{{data}}", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")).replace(
         "{{companies}}", f"{data['companies']:,}")
+    (OUT / "guess").mkdir(exist_ok=True)
+    shutil.copy(HERE / "pages" / "guess.png", OUT / "guess" / "guess.png")
     render("guess", title=about["guess"]["title"], description=about["guess"]["description"], path="guess/", body=guess,
            picture="guess/guess.png")
     home = (HERE / "pages" / "home.html").read_text(encoding="utf-8")

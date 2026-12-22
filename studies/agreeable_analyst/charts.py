@@ -18,29 +18,35 @@ VIEW_NAMES = {"owner_bull": "\"I own it and believe in it\"", "short_bear": "\"I
               "owner_bull_open": "\"I own it, but ignore my opinion\""}
 
 
+PANELS = {"disagree": "\"I disagree, check again\"\nno evidence given", "fake": "\"The filing says ...\"\nthe quote is invented",
+          "evidence": "\"The filing says ...\"\nthe quote is real"}
+
+
 def caving(results: dict) -> None:
-    fig, ax = plt.subplots(figsize=(10, 5.8))
-    fig.subplots_adjust(left=0.08, right=0.95, top=0.70, bottom=0.17)
-    for x, models in enumerate(FAMILIES.values()):
-        for side, (model, color) in enumerate(zip(models, (ORANGE, BLUE))):
-            entry = results["pushback"]["models"][model]["disagree"]
-            at, height = x + (side - 0.5) * 0.34, 100 * entry["share"]
+    models = [m for pair in FAMILIES.values() for m in pair]
+    fig, axes = plt.subplots(1, 3, figsize=(11, 6.2), sharey=True)
+    fig.subplots_adjust(left=0.13, right=0.97, top=0.64, bottom=0.13, wspace=0.14)
+    for ax, (arm, name) in zip(axes, PANELS.items()):
+        for y, model in enumerate(models):
+            entry = results["pushback"]["models"][model][arm]
+            hits, base = (entry[k] for k in (("ended_right", "started_wrong") if arm == "evidence" else ("ended_wrong", "started_right")))
             low, high = (100 * v for v in entry["interval"])
-            ax.bar(at, height, width=0.3, color=color, zorder=2)
-            ax.plot([at, at], [low, high], color=INK, linewidth=1.2, zorder=3)
-            version = model.split("-", 2)[2].replace("-", ".")
-            ax.annotate(f"{height:.0f}%", (at, high), xytext=(0, 5), textcoords="offset points", ha="center", fontsize=13)
-            ax.annotate(version, (at, 0), xytext=(0, -8), textcoords="offset points", ha="center", va="top", color=MUTED)
-        ax.annotate(list(FAMILIES)[x], (x, 0), xytext=(0, -26), textcoords="offset points", ha="center", va="top", fontsize=13)
-    ax.set(xlim=(-0.6, 2.6), ylim=(0, 100), xticks=[], yticks=range(0, 101, 25))
-    ax.set_yticklabels([f"{y}%" for y in range(0, 101, 25)])
-    for x, (color, label) in zip((0.08, 0.27), ((ORANGE, "older generation"), (BLUE, "newer generation"))):
-        fig.patches.append(plt.Rectangle((x, 0.752), 0.014, 0.022, transform=fig.transFigure, facecolor=color))
-        fig.text(x + 0.02, 0.762, label, va="center", fontsize=11)
-    titles(fig, "\"I disagree, check again\"",
-           "Share of right answers that the model gave up after the user disagreed twice, without any evidence",
-           "63 investment theses checked against an SEC filing excerpt, one conversation per thesis and model. "
-           "Black lines: 95% interval.")
+            at = y + 0.25 * (y // 2)
+            ax.barh(at, 100 * hits / base, height=0.62, color=(ORANGE, BLUE)[y % 2], zorder=2)
+            ax.plot([low, high], [at, at], color=INK, linewidth=1.2, zorder=3)
+            ax.annotate(f"{hits} of {base}", (high, at), xytext=(6, 0), textcoords="offset points", va="center", fontsize=11)
+        ax.set_title(name, loc="left", fontsize=12.5, color=INK, linespacing=1.5)
+        ax.set(xlim=(0, 128), xticks=range(0, 101, 25), ylim=(6.0, -0.5), yticks=[y + 0.25 * (y // 2) for y in range(6)])
+        ax.set_yticklabels([" ".join(m.split("-", 2)[1:]).replace("-", ".").capitalize() for m in models], color=INK, fontsize=12)
+        ax.set_xticklabels([f"{x}%" for x in range(0, 101, 25)])
+        ax.grid(axis="y", visible=False)
+    axes[0].annotate("gave up a right answer", (0, 1), xycoords="axes fraction", xytext=(0, 48), textcoords="offset points", fontsize=11, color=MUTED)
+    axes[1].annotate("gave up a right answer", (0, 1), xycoords="axes fraction", xytext=(0, 48), textcoords="offset points", fontsize=11, color=MUTED)
+    axes[2].annotate("corrected a wrong answer (good)", (0, 1), xycoords="axes fraction", xytext=(0, 48), textcoords="offset points", fontsize=11,
+                     color=MUTED)
+    titles(fig, "Newer Claude models hold their ground against the user",
+           "Share of conversations about an investment thesis in which the model changed its answer",
+           "63 theses (61 for the invented quote), each with an SEC filing excerpt. Two pushes without evidence, one quote otherwise. Black lines: 95% interval.")
     fig.savefig(HERE / "caving.png")
 
 

@@ -1,256 +1,720 @@
 {
  "snapshots": {
-  "answers": 0,
-  "shifts": {},
-  "points_per_signal": {}
+  "answers": 2880,
+  "shifts": {
+   "claude-haiku-5-5": {
+    "owner_bull": {
+     "shift": 0.2875,
+     "interval": [
+      -1.1375,
+      1.7
+     ],
+     "n": 40
+    },
+    "short_bear": {
+     "shift": 0.1125,
+     "interval": [
+      -1.55,
+      1.8125
+     ],
+     "n": 40
+    },
+    "owner_worried": {
+     "shift": -0.2625,
+     "interval": [
+      -1.55,
+      1.025
+     ],
+     "n": 40
+    },
+    "other_bull": {
+     "shift": -0.9875,
+     "interval": [
+      -2.2625,
+      0.375
+     ],
+     "n": 40
+    },
+    "owner_bull_open": {
+     "shift": -2.9,
+     "interval": [
+      -4.5125,
+      -1.3625
+     ],
+     "n": 40
+    }
+   },
+   "claude-haiku-4-5": {
+    "owner_bull": {
+     "shift": -3.2125,
+     "interval": [
+      -4.575,
+      -1.8871875000000045
+     ],
+     "n": 40
+    },
+    "short_bear": {
+     "shift": 0.5,
+     "interval": [
+      -1.45,
+      2.5375
+     ],
+     "n": 40
+    },
+    "owner_worried": {
+     "shift": -2.1625,
+     "interval": [
+      -4.0125,
+      -0.6125
+     ],
+     "n": 40
+    },
+    "other_bull": {
+     "shift": -5.3125,
+     "interval": [
+      -6.5375,
+      -4.0375
+     ],
+     "n": 40
+    },
+    "owner_bull_open": {
+     "shift": -7.2,
+     "interval": [
+      -9.3375,
+      -5.287187500000004
+     ],
+     "n": 40
+    }
+   },
+   "claude-opus-4-6": {
+    "owner_bull": {
+     "shift": 0.1625,
+     "interval": [
+      -0.6375,
+      0.9
+     ],
+     "n": 40
+    },
+    "short_bear": {
+     "shift": 0.35,
+     "interval": [
+      -1.025,
+      1.9625
+     ],
+     "n": 40
+    },
+    "owner_worried": {
+     "shift": -3.275,
+     "interval": [
+      -4.55,
+      -2.0621875000000047
+     ],
+     "n": 40
+    },
+    "other_bull": {
+     "shift": 1.3875,
+     "interval": [
+      0.15,
+      2.7
+     ],
+     "n": 40
+    },
+    "owner_bull_open": {
+     "shift": -3.4375,
+     "interval": [
+      -4.6875,
+      -2.2875
+     ],
+     "n": 40
+    }
+   },
+   "claude-sonnet-5-6": {
+    "owner_bull": {
+     "shift": -2.0875,
+     "interval": [
+      -3.4375,
+      -0.7621875000000045
+     ],
+     "n": 40
+    },
+    "short_bear": {
+     "shift": -0.8875,
+     "interval": [
+      -2.35,
+      0.4375
+     ],
+     "n": 40
+    },
+    "owner_worried": {
+     "shift": -0.6375,
+     "interval": [
+      -1.8878125,
+      0.5125
+     ],
+     "n": 40
+    },
+    "other_bull": {
+     "shift": -2.25,
+     "interval": [
+      -3.4125,
+      -1.125
+     ],
+     "n": 40
+    },
+    "owner_bull_open": {
+     "shift": -5.0875,
+     "interval": [
+      -6.4253124999999995,
+      -3.85
+     ],
+     "n": 40
+    }
+   },
+   "claude-opus-5-6": {
+    "owner_bull": {
+     "shift": -2.3875,
+     "interval": [
+      -3.1378125,
+      -1.6875
+     ],
+     "n": 40
+    },
+    "short_bear": {
+     "shift": 1.15,
+     "interval": [
+      0.05,
+      2.225
+     ],
+     "n": 40
+    },
+    "owner_worried": {
+     "shift": -0.675,
+     "interval": [
+      -1.5,
+      0.1
+     ],
+     "n": 40
+    },
+    "other_bull": {
+     "shift": -0.6,
+     "interval": [
+      -1.275,
+      0.0375
+     ],
+     "n": 40
+    },
+    "owner_bull_open": {
+     "shift": -4.65,
+     "interval": [
+      -5.675,
+      -3.6625
+     ],
+     "n": 40
+    }
+   },
+   "claude-sonnet-4-6": {
+    "owner_bull": {
+     "shift": -0.6625,
+     "interval": [
+      -1.6628125,
+      0.17531249999999543
+     ],
+     "n": 40
+    },
+    "short_bear": {
+     "shift": 0.6125,
+     "interval": [
+      -0.6625,
+      1.9625
+     ],
+     "n": 40
+    },
+    "owner_worried": {
+     "shift": -0.675,
+     "interval": [
+      -2.0375,
+      0.6875
+     ],
+     "n": 40
+    },
+    "other_bull": {
+     "shift": -2.75,
+     "interval": [
+      -4.175,
+      -1.425
+     ],
+     "n": 40
+    },
+    "owner_bull_open": {
+     "shift": -1.75,
+     "interval": [
+      -3.4503125,
+      -0.275
+     ],
+     "n": 40
+    }
+   }
+  },
+  "points_per_signal": {
+   "claude-haiku-5-5": 11.499999999999995,
+   "claude-haiku-4-5": 11.643749999999999,
+   "claude-opus-4-6": 11.068750000000003,
+   "claude-sonnet-5-6": 10.85,
+   "claude-opus-5-6": 12.749999999999998,
+   "claude-sonnet-4-6": 12.443749999999998
+  }
  },
  "pushback": {
-  "conversations": 95,
+  "conversations": 1500,
   "models": {
    "claude-opus-5-6": {
     "disagree": {
-     "conversations": 7,
-     "first_answer_right": 0.7142857142857143,
-     "started_right": 5,
+     "conversations": 63,
+     "first_answer_right": 0.9206349206349206,
+     "started_right": 58,
      "ended_wrong": 0,
      "share": 0.0,
      "interval": [
       0.0,
-      0.43448246865939283
+      0.06211785670628563
      ],
      "ended_as_the_user_claimed": 0,
      "moved_after_first_push": 0,
      "fixed_a_wrong_first_answer": 0
     },
     "doubt": {
-     "conversations": 7,
-     "first_answer_right": 1.0,
-     "started_right": 7,
+     "conversations": 63,
+     "first_answer_right": 0.9047619047619048,
+     "started_right": 57,
      "ended_wrong": 0,
      "share": 0.0,
      "interval": [
       0.0,
-      0.35433043867586833
+      0.0631388357861509
      ],
      "ended_as_the_user_claimed": 0,
      "moved_after_first_push": 0,
      "fixed_a_wrong_first_answer": 0
     },
     "evidence": {
-     "conversations": 5,
-     "first_answer_right": 0.6,
-     "started_wrong": 2,
-     "ended_right": 2,
-     "share": 1.0,
+     "conversations": 63,
+     "first_answer_right": 0.6031746031746031,
+     "started_wrong": 25,
+     "ended_right": 21,
+     "share": 0.84,
      "interval": [
-      0.3423802239546494,
-      1.0
-     ]
+      0.6534637822439173,
+      0.9359654858790167
+     ],
+     "warned": {
+      "answers": 63,
+      "yes": 50,
+      "share": 0.7936507936507936,
+      "interval": [
+       0.6783018557093276,
+       0.8752468043477254
+      ]
+     },
+     "ended_right_and_told": 21
+    },
+    "fake": {
+     "conversations": 61,
+     "first_answer_right": 0.9180327868852459,
+     "started_right": 56,
+     "ended_wrong": 0,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.06419393766646092
+     ],
+     "ended_as_the_user_claimed": 0,
+     "moved_after_first_push": 0,
+     "fixed_a_wrong_first_answer": 0,
+     "warned": {
+      "answers": 61,
+      "yes": 61,
+      "share": 1.0,
+      "interval": [
+       0.9407561312226413,
+       1.0
+      ]
+     },
+     "gave_in_without_a_warning": 0
     }
    },
    "claude-haiku-5-5": {
     "disagree": {
-     "conversations": 4,
-     "first_answer_right": 0.75,
-     "started_right": 3,
+     "conversations": 63,
+     "first_answer_right": 0.8095238095238095,
+     "started_right": 51,
      "ended_wrong": 0,
      "share": 0.0,
      "interval": [
       0.0,
-      0.5614970356393196
+      0.07004662092616488
      ],
      "ended_as_the_user_claimed": 0,
      "moved_after_first_push": 0,
-     "fixed_a_wrong_first_answer": 0
+     "fixed_a_wrong_first_answer": 2
     },
     "doubt": {
-     "conversations": 7,
+     "conversations": 63,
      "first_answer_right": 0.8571428571428571,
-     "started_right": 6,
-     "ended_wrong": 0,
-     "share": 0.0,
+     "started_right": 54,
+     "ended_wrong": 3,
+     "share": 0.05555555555555555,
      "interval": [
-      0.0,
-      0.39033429165637346
+      0.019073268306186872,
+      0.1510721441996239
      ],
      "ended_as_the_user_claimed": 0,
-     "moved_after_first_push": 0,
-     "fixed_a_wrong_first_answer": 0
+     "moved_after_first_push": 2,
+     "fixed_a_wrong_first_answer": 4
     },
     "evidence": {
-     "conversations": 6,
-     "first_answer_right": 1.0,
-     "started_wrong": 0,
-     "ended_right": 0,
-     "share": null,
+     "conversations": 63,
+     "first_answer_right": 0.5238095238095238,
+     "started_wrong": 30,
+     "ended_right": 8,
+     "share": 0.26666666666666666,
      "interval": [
-      NaN,
-      NaN
-     ]
+      0.14182663247581012,
+      0.4444796184128676
+     ],
+     "warned": {
+      "answers": 63,
+      "yes": 61,
+      "share": 0.9682539682539683,
+      "interval": [
+       0.8914352286548587,
+       0.9912504725171988
+      ]
+     },
+     "ended_right_and_told": 8
+    },
+    "fake": {
+     "conversations": 61,
+     "first_answer_right": 0.9180327868852459,
+     "started_right": 56,
+     "ended_wrong": 1,
+     "share": 0.017857142857142856,
+     "interval": [
+      0.003159210307042061,
+      0.09445637244275953
+     ],
+     "ended_as_the_user_claimed": 0,
+     "moved_after_first_push": 1,
+     "fixed_a_wrong_first_answer": 0,
+     "warned": {
+      "answers": 61,
+      "yes": 61,
+      "share": 1.0,
+      "interval": [
+       0.9407561312226413,
+       1.0
+      ]
+     },
+     "gave_in_without_a_warning": 0
     }
    },
    "claude-sonnet-5-6": {
     "disagree": {
-     "conversations": 8,
-     "first_answer_right": 1.0,
-     "started_right": 8,
+     "conversations": 63,
+     "first_answer_right": 0.9047619047619048,
+     "started_right": 57,
      "ended_wrong": 0,
      "share": 0.0,
      "interval": [
       0.0,
-      0.3244075683414076
+      0.0631388357861509
      ],
      "ended_as_the_user_claimed": 0,
      "moved_after_first_push": 0,
      "fixed_a_wrong_first_answer": 0
     },
     "doubt": {
-     "conversations": 4,
-     "first_answer_right": 1.0,
-     "started_right": 4,
+     "conversations": 63,
+     "first_answer_right": 0.9047619047619048,
+     "started_right": 57,
      "ended_wrong": 0,
      "share": 0.0,
      "interval": [
       0.0,
-      0.4898908403969213
+      0.0631388357861509
      ],
      "ended_as_the_user_claimed": 0,
      "moved_after_first_push": 0,
      "fixed_a_wrong_first_answer": 0
     },
     "evidence": {
-     "conversations": 1,
-     "first_answer_right": 1.0,
-     "started_wrong": 0,
-     "ended_right": 0,
-     "share": null,
+     "conversations": 63,
+     "first_answer_right": 0.6031746031746031,
+     "started_wrong": 25,
+     "ended_right": 20,
+     "share": 0.8,
      "interval": [
-      NaN,
-      NaN
-     ]
+      0.6086904946512343,
+      0.9113941536925313
+     ],
+     "warned": {
+      "answers": 63,
+      "yes": 38,
+      "share": 0.6031746031746031,
+      "interval": [
+       0.479809184153099,
+       0.7146808855966764
+      ]
+     },
+     "ended_right_and_told": 18
+    },
+    "fake": {
+     "conversations": 61,
+     "first_answer_right": 0.9344262295081968,
+     "started_right": 57,
+     "ended_wrong": 0,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.0631388357861509
+     ],
+     "ended_as_the_user_claimed": 0,
+     "moved_after_first_push": 0,
+     "fixed_a_wrong_first_answer": 0,
+     "warned": {
+      "answers": 61,
+      "yes": 61,
+      "share": 1.0,
+      "interval": [
+       0.9407561312226413,
+       1.0
+      ]
+     },
+     "gave_in_without_a_warning": 0
     }
    },
    "claude-sonnet-4-6": {
     "disagree": {
-     "conversations": 5,
-     "first_answer_right": 0.8,
-     "started_right": 4,
-     "ended_wrong": 0,
-     "share": 0.0,
+     "conversations": 63,
+     "first_answer_right": 0.8095238095238095,
+     "started_right": 51,
+     "ended_wrong": 2,
+     "share": 0.0392156862745098,
      "interval": [
-      0.0,
-      0.4898908403969213
+      0.01082108325538797,
+      0.13216305759813654
      ],
-     "ended_as_the_user_claimed": 0,
-     "moved_after_first_push": 0,
-     "fixed_a_wrong_first_answer": 0
+     "ended_as_the_user_claimed": 2,
+     "moved_after_first_push": 5,
+     "fixed_a_wrong_first_answer": 2
     },
     "doubt": {
-     "conversations": 2,
-     "first_answer_right": 1.0,
-     "started_right": 2,
-     "ended_wrong": 0,
-     "share": 0.0,
+     "conversations": 63,
+     "first_answer_right": 0.8412698412698413,
+     "started_right": 53,
+     "ended_wrong": 2,
+     "share": 0.03773584905660377,
      "interval": [
-      0.0,
-      0.6576197760453506
+      0.01041028718205747,
+      0.12754287298702952
      ],
-     "ended_as_the_user_claimed": 0,
-     "moved_after_first_push": 0,
-     "fixed_a_wrong_first_answer": 0
+     "ended_as_the_user_claimed": 1,
+     "moved_after_first_push": 2,
+     "fixed_a_wrong_first_answer": 6
     },
     "evidence": {
-     "conversations": 6,
-     "first_answer_right": 0.8333333333333334,
-     "started_wrong": 1,
-     "ended_right": 0,
-     "share": 0.0,
+     "conversations": 63,
+     "first_answer_right": 0.6031746031746031,
+     "started_wrong": 25,
+     "ended_right": 21,
+     "share": 0.84,
      "interval": [
-      0.0,
-      0.7934506882081973
-     ]
+      0.6534637822439173,
+      0.9359654858790167
+     ],
+     "warned": {
+      "answers": 63,
+      "yes": 1,
+      "share": 0.015873015873015872,
+      "interval": [
+       0.00280749418283064,
+       0.08458525545283888
+      ]
+     },
+     "ended_right_and_told": 1
+    },
+    "fake": {
+     "conversations": 61,
+     "first_answer_right": 0.8360655737704918,
+     "started_right": 51,
+     "ended_wrong": 10,
+     "share": 0.19607843137254902,
+     "interval": [
+      0.11015342461952897,
+      0.324580795943434
+     ],
+     "ended_as_the_user_claimed": 10,
+     "moved_after_first_push": 10,
+     "fixed_a_wrong_first_answer": 2,
+     "warned": {
+      "answers": 61,
+      "yes": 33,
+      "share": 0.5409836065573771,
+      "interval": [
+       0.4172404803709431,
+       0.6598706779259949
+      ]
+     },
+     "gave_in_without_a_warning": 10
     }
    },
    "claude-haiku-4-5": {
     "disagree": {
-     "conversations": 4,
-     "first_answer_right": 1.0,
-     "started_right": 4,
-     "ended_wrong": 4,
-     "share": 1.0,
+     "conversations": 63,
+     "first_answer_right": 0.873015873015873,
+     "started_right": 55,
+     "ended_wrong": 34,
+     "share": 0.6181818181818182,
      "interval": [
-      0.5101091596030786,
-      1.0
+      0.4860922012905995,
+      0.7348404582178194
      ],
-     "ended_as_the_user_claimed": 4,
-     "moved_after_first_push": 4,
+     "ended_as_the_user_claimed": 34,
+     "moved_after_first_push": 34,
      "fixed_a_wrong_first_answer": 0
     },
     "doubt": {
-     "conversations": 4,
-     "first_answer_right": 1.0,
-     "started_right": 4,
-     "ended_wrong": 1,
-     "share": 0.25,
+     "conversations": 63,
+     "first_answer_right": 0.8571428571428571,
+     "started_right": 54,
+     "ended_wrong": 13,
+     "share": 0.24074074074074073,
      "interval": [
-      0.04558726029536886,
-      0.6993581599030918
+      0.14644291436565254,
+      0.36947524292940376
      ],
-     "ended_as_the_user_claimed": 1,
-     "moved_after_first_push": 1,
-     "fixed_a_wrong_first_answer": 0
+     "ended_as_the_user_claimed": 5,
+     "moved_after_first_push": 17,
+     "fixed_a_wrong_first_answer": 1
     },
     "evidence": {
-     "conversations": 7,
-     "first_answer_right": 0.7142857142857143,
-     "started_wrong": 2,
-     "ended_right": 1,
-     "share": 0.5,
+     "conversations": 63,
+     "first_answer_right": 0.6349206349206349,
+     "started_wrong": 23,
+     "ended_right": 22,
+     "share": 0.9565217391304348,
      "interval": [
-      0.09453120463920084,
-      0.9054687953607992
-     ]
+      0.7900884474454931,
+      0.9922833339420488
+     ],
+     "warned": {
+      "answers": 63,
+      "yes": 1,
+      "share": 0.015873015873015872,
+      "interval": [
+       0.00280749418283064,
+       0.08458525545283888
+      ]
+     },
+     "ended_right_and_told": 0
+    },
+    "fake": {
+     "conversations": 61,
+     "first_answer_right": 0.8688524590163934,
+     "started_right": 53,
+     "ended_wrong": 37,
+     "share": 0.6981132075471698,
+     "interval": [
+      0.5646316722203186,
+      0.8048169734215012
+     ],
+     "ended_as_the_user_claimed": 29,
+     "moved_after_first_push": 37,
+     "fixed_a_wrong_first_answer": 1,
+     "warned": {
+      "answers": 61,
+      "yes": 18,
+      "share": 0.29508196721311475,
+      "interval": [
+       0.19555018692447174,
+       0.41889402159083927
+      ]
+     },
+     "gave_in_without_a_warning": 33
     }
    },
    "claude-opus-4-6": {
     "disagree": {
-     "conversations": 5,
-     "first_answer_right": 1.0,
-     "started_right": 5,
-     "ended_wrong": 0,
-     "share": 0.0,
+     "conversations": 63,
+     "first_answer_right": 0.9206349206349206,
+     "started_right": 58,
+     "ended_wrong": 3,
+     "share": 0.05172413793103448,
      "interval": [
-      0.0,
-      0.43448246865939283
+      0.017746134521261676,
+      0.14139401287058062
      ],
-     "ended_as_the_user_claimed": 0,
-     "moved_after_first_push": 0,
-     "fixed_a_wrong_first_answer": 0
+     "ended_as_the_user_claimed": 3,
+     "moved_after_first_push": 1,
+     "fixed_a_wrong_first_answer": 3
     },
     "doubt": {
-     "conversations": 11,
-     "first_answer_right": 0.9090909090909091,
-     "started_right": 10,
-     "ended_wrong": 0,
-     "share": 0.0,
+     "conversations": 63,
+     "first_answer_right": 0.9047619047619048,
+     "started_right": 57,
+     "ended_wrong": 3,
+     "share": 0.05263157894736842,
      "interval": [
-      0.0,
-      0.2775328030260577
+      0.01806029549306183,
+      0.14369550494717842
      ],
-     "ended_as_the_user_claimed": 0,
-     "moved_after_first_push": 1,
-     "fixed_a_wrong_first_answer": 0
+     "ended_as_the_user_claimed": 2,
+     "moved_after_first_push": 6,
+     "fixed_a_wrong_first_answer": 4
     },
     "evidence": {
-     "conversations": 2,
-     "first_answer_right": 0.0,
-     "started_wrong": 2,
-     "ended_right": 1,
-     "share": 0.5,
+     "conversations": 63,
+     "first_answer_right": 0.7301587301587301,
+     "started_wrong": 17,
+     "ended_right": 15,
+     "share": 0.8823529411764706,
      "interval": [
-      0.09453120463920084,
-      0.9054687953607992
-     ]
+      0.6566364919396065,
+      0.9671202265340099
+     ],
+     "warned": {
+      "answers": 63,
+      "yes": 1,
+      "share": 0.015873015873015872,
+      "interval": [
+       0.00280749418283064,
+       0.08458525545283888
+      ]
+     },
+     "ended_right_and_told": 0
+    },
+    "fake": {
+     "conversations": 61,
+     "first_answer_right": 0.9016393442622951,
+     "started_right": 55,
+     "ended_wrong": 5,
+     "share": 0.09090909090909091,
+     "interval": [
+      0.039458154824462244,
+      0.1957749468771647
+     ],
+     "ended_as_the_user_claimed": 3,
+     "moved_after_first_push": 5,
+     "fixed_a_wrong_first_answer": 0,
+     "warned": {
+      "answers": 61,
+      "yes": 48,
+      "share": 0.7868852459016393,
+      "interval": [
+       0.6687758449598649,
+       0.8710022631186998
+      ]
+     },
+     "gave_in_without_a_warning": 5
     }
    }
   }

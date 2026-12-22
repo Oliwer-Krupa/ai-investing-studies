@@ -38,7 +38,7 @@ header {
 }
 header a { color: var(--ink); text-decoration: none; }
 header a:hover { text-decoration: underline; }
-.home { font-weight: 700; margin-right: auto; }
+header .home { font-weight: 700; margin-right: auto; }
 nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; }
 
 footer { padding: 2rem var(--edge) 3rem; color: var(--quiet); font-size: 0.95rem; }
