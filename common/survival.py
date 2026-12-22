@@ -113,6 +113,13 @@ def track_record(df: pd.DataFrame, longest: int = 5) -> dict[int, Hits]:
     return hits
 
 
+def after_false(df: pd.DataFrame) -> Hits:
+    """For each company-year in which the state is False: is it true the next year?"""
+    states = chains(df)
+    return [(c, states[c][y + 1]) for c, y, ok in zip(df["cik"], df["fy"], df["start"])
+            if ok and states[c][y] is False and states[c].get(y + 1) is not None]
+
+
 def after_break(df: pd.DataFrame, within: int) -> Hits:
     """For each turn from True to False: was it true again within so many years?"""
     states = chains(df)

@@ -3,7 +3,7 @@ import math
 import pandas as pd
 import pytest
 
-from common.survival import after_break, broken_at, chains, half_life, point_in_time, share, share_interval, survival, track_record
+from common.survival import after_break, after_false, broken_at, chains, half_life, point_in_time, share, share_interval, survival, track_record
 
 
 def panel(rows):
@@ -70,6 +70,11 @@ def test_after_break_looks_one_year_and_three_years_ahead():
     df = panel([(1, 2010, True), (1, 2011, False), (1, 2012, False), (1, 2013, True), (1, 2014, False)])
     assert after_break(df, within=1) == [(1, False)]   # the 2014 break has no next year
     assert after_break(df, within=3) == [(1, True)]
+
+
+def test_after_false_asks_whether_a_company_without_the_trait_has_it_next_year():
+    df = panel([(1, 2010, False), (1, 2011, True), (1, 2012, False), (1, 2013, None), (2, 2010, False), (2, 2011, False)])
+    assert after_false(df) == [(1, True), (2, False)]
 
 
 def test_bootstrap_interval_contains_the_estimate_and_is_reproducible():

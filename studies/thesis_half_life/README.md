@@ -1,11 +1,11 @@
 # The half-life of an investment thesis
 
-**How long does a reason to own a stock stay true?** I checked eight common ones against every annual report filed in machine-readable form with the SEC:
+**How long does a reason to own a stock stay true?** Eight common ones, checked against every annual report filed in machine-readable form with the SEC:
 4,148 US-listed companies, fiscal years 2010 to 2025, including the ones that no longer exist.
 
 ![Share of theses still unbroken after each year](half_life.png)
 
-## What I found
+## What the data say
 
 Take all company-years in which a thesis was true. In how many has it stayed true **every year** since?
 
@@ -22,8 +22,8 @@ Take all company-years in which a thesis was true. In how many has it stayed tru
 The half-life is the first year in which fewer than half are unbroken. 95% intervals are about ±1 to ±5 points and are in
 [results.json](results.json).
 
-- **"Margins keep expanding" is a coin flip.** 50%, 24%, 11%: a fair coin gives 50%, 25%, 12.5%. Knowing that a margin rose this year tells you nothing
-  about whether it will rise next year.
+- **"Margins keep expanding" is a coin flip.** 50%, 24%, 11%: a fair coin gives 50%, 25%, 12.5%. The margin rises next year in 50% of cases when it has just
+  risen, and in 53% when it has just fallen.
 - **When fast growth ends, it rarely comes straight back.** After growth drops below 20%, 14% of companies are back above it a year later. 40% manage it
   at least once within three years.
 - **A long record of growth helps less than it seems.** Among companies with three straight years of 20% growth, 38% deliver a fourth.
@@ -31,12 +31,12 @@ The half-life is the first year in which fewer than half are unbroken. 95% inter
   years, 88% of the time.
 - **Losses are sticky.** Of companies with an operating loss, 45% make an operating profit in at least one of the next two years.
 
-What I take from it: a growth thesis should come with a plan for the day it breaks, because that day is usually near. That is a statement about how companies
+The practical reading: a growth thesis should come with a plan for the day it breaks, because that day is usually near. That is a statement about how companies
 behave, not advice about any stock. A thesis can break and the shares can still do well.
 
-## What I expected, and where I was wrong
+## Expectations, and which were wrong
 
-I wrote seven expectations into [the protocol](PROTOCOL.md) before computing anything.
+[The protocol](PROTOCOL.md) lists seven expectations, written down before anything was computed.
 
 | Expectation | Result |
 |---|---|
@@ -50,7 +50,7 @@ I wrote seven expectations into [the protocol](PROTOCOL.md) before computing any
 
 ## Does it hold up?
 
-The picture is the same in every check I listed in advance (only companies above $1B revenue, financial companies included, start years before and after 2017, only the first
+The picture is the same in every check listed in advance (only companies above $1B revenue, financial companies included, start years before and after 2017, only the first
 year of a streak, 2020-2021 left out): growth and margin-expansion theses go first, then "revenue grows" and high margins, and profit and cash last longest. Two things move:
 
 - Large companies (revenue above $1B) are steadier in profit and cash, but repeat 20% growth even less often: 34%.
@@ -59,12 +59,12 @@ year of a streak, 2020-2021 left out): growth and margin-expansion theses go fir
 9% of fast-growth and 19% of profit observations end because the company stopped reporting: acquired, bankrupt or gone private. The main table leaves them out from
 that point on. If every one of them counted as a broken thesis, the half-life of profit and cash would drop to 6 years. The growth rows would not change.
 
-I also checked 40 random company-years against the text of the reports. Revenue matched in 40 and operating income in 40 (two companies looked up by hand, the rest by
+40 random company-years were also checked against the text of the reports. Revenue matched in 40 and operating income in 40 (two companies looked up by hand, the rest by
 [script](verify_sample.py); [the list](verified_sample.csv)). In 91% of cases the next report repeats the same revenue to within 0.1%.
 
 ## Do AI models know this?
 
-I asked three Claude models the same questions in words, with no tools and no data, ten times each. I expected them to overestimate how long growth lasts. **I was wrong.** Half of Opus 5.6's
+Three Claude models were asked the same questions in words, with no tools and no data, ten times each. The expectation was that they overestimate how long growth lasts. **They do not.** Half of Opus 5.6's
 answers are within about two points of the truth.
 
 | Question | Data | Opus 5.6 | Sonnet 5.6 | Haiku 5.5 |

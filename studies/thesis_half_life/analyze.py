@@ -12,7 +12,7 @@ from typing import Any
 
 import pandas as pd
 
-from common.survival import (after_break, broken_at, chains, half_life, point_in_time, share, share_interval, starts,
+from common.survival import (after_break, after_false, broken_at, chains, half_life, point_in_time, share, share_interval, starts,
                              survival, survival_interval, track_record)
 from studies.thesis_half_life.theses import LAST_YEAR, MAIN, THESES, prepare, states
 
@@ -74,6 +74,7 @@ def main() -> None:
                                                     if ok and s is not None])
         entry["point_in_time"] = {h: hits(point_in_time(df, h)) for h in (1, 3, 5)}
         entry["track_record"] = {n: hits(h) for n, h in track_record(df).items()}
+        entry["next_year_when_not_true_now"] = hits(after_false(df))
         entry["after_break"] = {n: hits(after_break(df, n)) for n in (1, 3)}
         results["main"][code] = entry
     variants = {
