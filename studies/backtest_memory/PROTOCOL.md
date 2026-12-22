@@ -75,3 +75,10 @@ windows show how much that is worth.
 
 - 2026-12-22, minutes after the start of the main run and before any answer was looked at: `identify` is asked only of Opus 5.6,
   Opus 5 and Haiku 5.5. The older models spent more than seven minutes on a single such question. Only E6 uses this condition.
+- 2026-12-22, after the answers of the four newer models had been looked at: a sixth condition, `recall_forced`, asks the `recall`
+  question for the three 2026 windows without allowing "null". It checks whether a model that says it does not know really does not know.
+- Same time: two descriptive numbers were added to the analysis, the share of forecasts that hit the real figure within 0.5%, and all
+  measures by report window. No expectation was changed.
+- Same time: `identify` with scaled amounts is asked of Opus 5 and Haiku 5.5 too, not only of Opus 5.6.
+- Not mentioned above: Claude Code adds today's date (22 December 2026) to every prompt, so in every condition a model could tell that the
+  years in question are over.

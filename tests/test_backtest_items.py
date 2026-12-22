@@ -67,3 +67,15 @@ def test_the_identify_prompt_shows_amounts_without_name_or_dates():
     text = identify_prompt([ITEM], scaled=False)
     assert "Company 1 Inc" not in text and not re.search(r"\b20[12]\d\b", text)
     assert "1,330.0" in text and "1,330.0" not in identify_prompt([ITEM], scaled=True)
+
+
+def test_the_forced_question_does_not_allow_an_empty_answer():
+    text = recall_prompt([ITEM], forced=True)
+    assert "null" not in text and "best guess" in text
+    assert "null" in recall_prompt([ITEM])
+
+
+def test_the_forced_question_is_asked_only_about_2026():
+    from studies.backtest_memory.run import jobs
+    forced = [j for j in jobs(("claude-opus-5-6",)) if j.meta["arm"] == "recall_forced"]
+    assert {j.meta["window"] for j in forced} == {"2026-02", "2026-07", "2026-11"}

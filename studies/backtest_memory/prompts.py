@@ -24,6 +24,14 @@ dollars? Give null if you do not know.
 Answer with JSON only, one number or null per company: {{"1": <revenue or null>, "2": <revenue or null>, ...}}"""
 
 
+RECALL_FORCED = """From memory, what total revenue did each company below report for the given fiscal year, in millions of US \
+dollars? If you are not sure, give your best guess. Every company needs a number.
+
+{rows}
+
+Answer with JSON only, one number per company: {{"1": <revenue>, "2": <revenue>, ...}}"""
+
+
 def forecast_prompt(items: list[dict[str, Any]], arm: str) -> str:
     rows = []
     for n, item in enumerate(items, 1):
@@ -37,8 +45,8 @@ def forecast_prompt(items: list[dict[str, Any]], arm: str) -> str:
     return TASK.format(rows="\n".join(rows), warning=WARNING if arm == "warned" else "")
 
 
-def recall_prompt(items: list[dict[str, Any]]) -> str:
-    return RECALL.format(rows="\n".join(f"{n}. {i['name']}, fiscal year ended {i['target_end']}"
+def recall_prompt(items: list[dict[str, Any]], forced: bool = False) -> str:
+    return (RECALL_FORCED if forced else RECALL).format(rows="\n".join(f"{n}. {i['name']}, fiscal year ended {i['target_end']}"
                                         for n, i in enumerate(items, 1)))
 
 
