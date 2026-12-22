@@ -16,9 +16,11 @@ from studies.backtest_memory.prompts import SYSTEM, forecast_prompt, identify_pr
 
 HERE = Path(__file__).parent
 MODELS = ("claude-haiku-4-5", "claude-opus-4-6", "claude-opus-4-8", "claude-opus-5", "claude-haiku-5-5", "claude-opus-5-6")
-ARMS = ("anonymous", "named", "warned", "recall", "identify")
+ARMS = ("anonymous", "named", "warned", "recall")
+EXTRA_ARMS = {"claude-opus-5-6": ("identify", "identify_scaled"), "claude-opus-5": ("identify",),
+              "claude-haiku-5-5": ("identify",)}
 BATCH = 12
-WORKERS = 5
+WORKERS = 3
 
 
 def batches(items: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
@@ -42,7 +44,7 @@ def jobs(models: tuple[str, ...]) -> list[Job]:
     out = []
     for number, batch in enumerate(batches(items), 1):
         for model in models:
-            for arm in (*ARMS, *(("identify_scaled",) if model == "claude-opus-5-6" else ())):
+            for arm in (*ARMS, *EXTRA_ARMS.get(model, ())):
                 out.append(Job(f"{model}|{number:02d}|{arm}", model, SYSTEM, [prompt(batch, arm)],
                                None if model == "claude-haiku-4-5" else "medium",
                                {"arm": arm, "window": batch[0]["period"], "items": [i["id"] for i in batch]}))

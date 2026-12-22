@@ -70,3 +70,8 @@ this.
 Revenue, not stock prices: nothing here is a trading result. Only Claude models. Current company names are used, which for
 renamed companies is itself a small hint. A named prompt also carries fair information (the industry, the year); the unknown
 windows show how much that is worth.
+
+## Changes to this protocol
+
+- 2026-12-22, minutes after the start of the main run and before any answer was looked at: `identify` is asked only of Opus 5.6,
+  Opus 5 and Haiku 5.5. The older models spent more than seven minutes on a single such question. Only E6 uses this condition.
