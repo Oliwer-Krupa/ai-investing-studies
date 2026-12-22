@@ -308,6 +308,53 @@ the models may have read some.</p>
 </table></div>
 <p>(Median of ten answers; <a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/intuition.json">the exact questions and ranges</a>.) The largest mistake they share: all three think that high margins last longer than they do.
 So a useful question for an AI model may be "how often does this kind of thesis hold?", not only "does it hold for my company?".</p>
+<h2 id="a-wider-table">A wider table</h2>
+<p><a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/base_rates.json">base_rates.json</a> answers the same question for ten metrics and every whole-percent threshold that at least 500 company-years of 200 companies met. Some rows
+that the report does not have:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Thesis</th>
+<th>1 year</th>
+<th>3 years</th>
+<th>5 years</th>
+<th>For comparison: true in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gross margin stays at 50% or more</td>
+<td>95%</td>
+<td>89%</td>
+<td>84%</td>
+<td>27%</td>
+</tr>
+<tr>
+<td>Net margin stays at 10% or more</td>
+<td>71%</td>
+<td>48%</td>
+<td>37%</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>Cash from operations stays positive</td>
+<td>94%</td>
+<td>86%</td>
+<td>80%</td>
+<td>88%</td>
+</tr>
+<tr>
+<td>Gross margin keeps rising</td>
+<td>54%</td>
+<td>15%</td>
+<td>5%</td>
+<td>52%</td>
+</tr>
+</tbody>
+</table></div>
+<p>High gross margins last longest of all: they say more about the kind of business than about a good year. Only 56% of company-years state a gross profit, so those rows describe
+the companies that report one. This table was made after the report, for <a href="https://github.com/Oliwer-Krupa/thesis-keeper">thesis-keeper</a>, and is not part of the protocol. Its extra
+figures were checked in 40 more reports: all four matched in all 40 (<a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/verified_sample_base_rates.csv">the list</a>; 35 reports by script alone, in the other five the missing figures were looked up in the full filing).</p>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>No prices, so nothing about returns.</li>
@@ -328,6 +375,7 @@ Finance, 2003), found some persistence in sales growth and almost none in earnin
 <pre><code>uv sync
 uv run python -m studies.thesis_half_life.analyze      # 25 seconds, from data/panel.csv.gz
 uv run python -m studies.thesis_half_life.charts
+uv run python -m studies.thesis_half_life.base_rates   # one minute, the wider table
 </code></pre>
 <p>To rebuild the panel from the SEC's archives (3 GB), see <a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/common/build_panel.py">common/build_panel.py</a>.</p></article>
 </main>

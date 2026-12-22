@@ -86,3 +86,5 @@ in 2009-2011, so this is one era with one pandemic. Nothing here is a statement 
   was wrong: in the main universe 4% of companies never tag operating income.
 - 2026-12-22, after an independent review by a second Claude session: the report now shows the half-lives for the first year of a streak next to the
   main table, and the full track record by years. No number was recomputed.
+- 2026-12-22, after publication: a wider table (`base_rates.json`: ten metrics, every whole-percent threshold) was added for use in thesis-keeper. Same companies, years and
+  rules. No expectations were written for it, and it changes no number in the report.

@@ -61,11 +61,16 @@ def prepare(panel: pd.DataFrame, *, min_revenue: float = 100e6, financials: bool
     return df.assign(start=start)
 
 
-def states(df: pd.DataFrame, code: str, unknown_years: tuple[int, ...] = ()) -> pd.DataFrame:
+def state_frame(df: pd.DataFrame, values: pd.Series, true: Callable[[pd.Series], pd.Series],
+                unknown_years: tuple[int, ...] = ()) -> pd.DataFrame:
     """`state` is True, False or None. `unknown_years` are treated as not observed."""
-    thesis = THESES[code]
-    values = thesis.value(df).replace([np.inf, -np.inf], np.nan)
+    values = values.replace([np.inf, -np.inf], np.nan)
     known = values.notna() & ~df["fy"].isin(unknown_years)
-    state = [bool(t) if k else None for t, k in zip(thesis.true(values), known)]
+    state = [bool(t) if k else None for t, k in zip(true(values), known)]
     return pd.DataFrame({"cik": df["cik"].to_numpy(), "fy": df["fy"].to_numpy(), "state": pd.Series(state, dtype=object),
                          "start": df["start"].to_numpy()})
+
+
+def states(df: pd.DataFrame, code: str, unknown_years: tuple[int, ...] = ()) -> pd.DataFrame:
+    thesis = THESES[code]
+    return state_frame(df, thesis.value(df), thesis.true, unknown_years)

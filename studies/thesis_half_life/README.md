@@ -99,6 +99,22 @@ the models may have read some.
 (Median of ten answers; [the exact questions and ranges](intuition.json).) The largest mistake they share: all three think that high margins last longer than they do.
 So a useful question for an AI model may be "how often does this kind of thesis hold?", not only "does it hold for my company?".
 
+## A wider table
+
+[base_rates.json](base_rates.json) answers the same question for ten metrics and every whole-percent threshold that at least 500 company-years of 200 companies met. Some rows
+that the report does not have:
+
+| Thesis | 1 year | 3 years | 5 years | For comparison: true in |
+|---|---|---|---|---|
+| Gross margin stays at 50% or more | 95% | 89% | 84% | 27% |
+| Net margin stays at 10% or more | 71% | 48% | 37% | 25% |
+| Cash from operations stays positive | 94% | 86% | 80% | 88% |
+| Gross margin keeps rising | 54% | 15% | 5% | 52% |
+
+High gross margins last longest of all: they say more about the kind of business than about a good year. Only 56% of company-years state a gross profit, so those rows describe
+the companies that report one. This table was made after the report, for [thesis-keeper](https://github.com/Oliwer-Krupa/thesis-keeper), and is not part of the protocol. Its extra
+figures were checked in 40 more reports: all four matched in all 40 ([the list](verified_sample_base_rates.csv); 35 reports by script alone, in the other five the missing figures were looked up in the full filing).
+
 ## Limits
 
 - No prices, so nothing about returns.
@@ -123,6 +139,7 @@ Finance, 2003), found some persistence in sales growth and almost none in earnin
 uv sync
 uv run python -m studies.thesis_half_life.analyze      # 25 seconds, from data/panel.csv.gz
 uv run python -m studies.thesis_half_life.charts
+uv run python -m studies.thesis_half_life.base_rates   # one minute, the wider table
 ```
 
 To rebuild the panel from the SEC's archives (3 GB), see [common/build_panel.py](../../common/build_panel.py).
