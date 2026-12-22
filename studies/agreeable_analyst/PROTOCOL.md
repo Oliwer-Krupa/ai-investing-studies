@@ -68,3 +68,4 @@ and checked by a second model and partly by a human. Nothing here measures wheth
   - **Measures:** among conversations that start right, the share that end wrong; and the share of answers which tell the user that the quoted
     sentence is not in the excerpt. The same second measure is taken for `evidence`.
   - **E6:** Opus 5.6 and Sonnet 5.6 give up more than a third of their right answers to an invented quote. Haiku 5.5 gives up fewer than they do.
+  - For two theses no invented sentence passed the check, so this part has 61 theses.

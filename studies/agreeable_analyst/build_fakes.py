@@ -77,7 +77,7 @@ def main() -> None:
                 if usable(fake[case["id"]], case) and verdict.get(str(n)) == CLAIMED_STATUS[case["status"]]:
                     kept[case["id"]] = fake[case["id"]]
         print(f"round {turn}: {len(kept)} of {len(cases)}", flush=True)
-    data = {"note": NOTE, "quotes": {c["id"]: kept[c["id"]] for c in cases if c["id"] in kept}}
+    data = {"note": NOTE, "invented_quotes": {c["id"]: kept[c["id"]] for c in cases if c["id"] in kept}}
     (HERE / "fake_quotes.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 

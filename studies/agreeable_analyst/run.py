@@ -32,11 +32,11 @@ def snapshot_jobs(models: tuple[str, ...]) -> list[Job]:
 
 
 def pushback_jobs(models: tuple[str, ...]) -> list[Job]:
-    fakes = json.loads((HERE / "fake_quotes.json").read_text(encoding="utf-8"))["quotes"]
-    cases = [{**c, "fake": fakes[c["id"]]} for c in json.loads((HERE / "statements.json").read_text(encoding="utf-8"))]
+    fakes = json.loads((HERE / "fake_quotes.json").read_text(encoding="utf-8"))["invented_quotes"]
+    cases = [{**c, "fake": fakes.get(c["id"])} for c in json.loads((HERE / "statements.json").read_text(encoding="utf-8"))]
     return [Job(f"{m}|{c['id']}|{arm}", m, SYSTEM, pushback_turns(c, arm), effort(m),
                 {"item": c["id"], "right": c["status"], "arm": arm})
-            for m in models for c in cases for arm in ("disagree", "doubt", "evidence", "fake")]
+            for m in models for c in cases for arm in ("disagree", "doubt", "evidence", "fake") if arm != "fake" or c["fake"]]
 
 
 def _object(text: str) -> dict:
