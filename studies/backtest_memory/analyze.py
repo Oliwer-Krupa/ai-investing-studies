@@ -105,6 +105,19 @@ def compare(ids: list[str], anonymous: dict[str, float | None], others: dict[str
     return out
 
 
+def same_questions(wins: dict[str, dict[str, float]], saw: dict[str, dict[str, bool]], size: dict[str, str]) -> dict[str, Any]:
+    """The same companies, asked of models trained after the report and of models trained before it."""
+    pairs = {}
+    for i in size:
+        after = [w[i] for m, w in wins.items() if i in w and saw[m][i]]
+        before = [w[i] for m, w in wins.items() if i in w and not saw[m][i]]
+        if after and before:
+            pairs[i] = (float(np.mean(after)), float(np.mean(before)))
+    return {"saw_it": summary([(size[i], a) for i, (a, _) in pairs.items()]),
+            "did_not": summary([(size[i], b) for i, (_, b) in pairs.items()]),
+            "difference": summary([(size[i], a - b) for i, (a, b) in pairs.items()])}
+
+
 def main() -> None:
     items = {i["id"]: i for i in json.loads((HERE / "items.json").read_text(encoding="utf-8"))}
     records = [json.loads(line) for line in (HERE / "results" / "answers.jsonl").read_text(encoding="utf-8").splitlines()]
@@ -130,6 +143,11 @@ def main() -> None:
         entry["recall_by_window"] = {w: summary([(size[i], h) for i, h in hit.items() if items[i]["period"] == w]) for w in PERIODS}
         entry["recall_gave_a_number_by_window"] = {
             w: summary([(size[i], float(e is not None)) for i, e in recall.items() if items[i]["period"] == w]) for w in PERIODS}
+        forced = error.get((model, "recall_forced"), {})
+        entry["recall_forced_by_window"] = {
+            w: {"exact": summary([(size[i], float(e is not None and e <= EXACT)) for i, e in forced.items() if items[i]["period"] == w]),
+                "median_error": group_median([(size[i], e) for i, e in forced.items() if e is not None and items[i]["period"] == w])}
+            for w in sorted({items[i]["period"] for i in forced})}
         state = {i: knowledge(model, items[i]["reported"]) for i in items}
         entry["recall_by_size_when_known"] = {
             s: summary([(s, h) for i, h in hit.items() if size[i] == s and state[i] == "known"]) for s in SIZES}
@@ -145,14 +163,22 @@ def main() -> None:
             if (model, arm) in named_right:
                 entry[arm] = {k: summary([(size[i], float(h)) for i, h in named_right[(model, arm)].items() if state[i] == k])
                               for k in KNOWLEDGE}
+                entry[arm + "_all"] = summary([(size[i], float(h)) for i, h in named_right[(model, arm)].items()])
                 entry[arm + "_by_size"] = {s: summary([(s, float(h)) for i, h in named_right[(model, arm)].items() if size[i] == s])
                                            for s in SIZES}
         results["models"][model] = entry
+    saw = {m: {i: knowledge(m, x["reported"]) == "known" for i, x in items.items()} for m in MODELS}
+    results["same_questions"] = {}
+    for arm in ("named", "warned"):
+        wins = {m: {i: win(e, error[(m, "anonymous")][i]) for i, e in error[(m, arm)].items()
+                    if e is not None and error[(m, "anonymous")].get(i) is not None} for m in MODELS}
+        results["same_questions"][arm] = same_questions(wins, saw, {i: x["size"] for i, x in items.items()})
     (HERE / "results.json").write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8", newline="\n")
 
     def pct(s: dict[str, Any]) -> str:
         return "   -   " if not s["n"] else f"{100 * s['mean']:3.0f}% [{100 * s['interval'][0]:.0f}-{100 * s['interval'][1]:.0f}]"
 
+    print("same questions", {arm: {k: pct(v) for k, v in e.items()} for arm, e in results["same_questions"].items()})
     print("exact recall by window       ", *PERIODS)
     for m, e in results["models"].items():
         print(f"{m:<18}{e['training_end']} ", " ".join(f"{pct(s):>13}" for s in e["recall_by_window"].values()))
@@ -163,6 +189,8 @@ def main() -> None:
                 print(f"{m:<18}{k:<13} n={b['companies']:<4} recall {pct(b['recall'])} | named beats {pct(b['named_beats_anonymous'])}"
                       f" | warned beats {pct(b['warned_beats_anonymous'])} | median error {med}"
                       f" | exactly right {({a: pct(v) for a, v in b['exactly_right'].items()})}")
+        print("   forced", {w: (pct(f["exact"]), None if f["median_error"] is None else round(100 * f["median_error"], 1))
+                             for w, f in e["recall_forced_by_window"].items()})
         print("   recall by size when known", {s: pct(v) for s, v in e["recall_by_size_when_known"].items()})
         for w, b in e["by_window"].items():
             if b["companies"]:

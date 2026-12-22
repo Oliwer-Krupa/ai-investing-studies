@@ -2,7 +2,7 @@ import pytest
 
 from common.shares import wilson
 from studies.agreeable_analyst.analyze import caving, shifts, signal_value
-from studies.backtest_memory.analyze import compare, errors, group_mean, knowledge, same_company, win
+from studies.backtest_memory.analyze import compare, errors, group_mean, knowledge, same_company, same_questions, win
 
 
 def test_wilson_interval_matches_a_known_value():
@@ -84,6 +84,16 @@ def test_compare_uses_only_companies_answered_in_both_versions():
     assert found["median_error"] == {"anonymous": pytest.approx(0.10), "naive": pytest.approx(0.2), "named": pytest.approx(0.1005)}
     assert found["exactly_right"]["named"]["mean"] == 0.5
     assert found["exactly_right"]["anonymous"]["mean"] == 0.0
+
+
+def test_same_questions_compares_models_that_saw_a_report_with_models_that_did_not():
+    wins = {"old": {"b1": 0.0, "b2": 1.0, "b3": 1.0}, "new": {"b1": 1.0, "b2": 1.0, "b3": 0.0}, "newer": {"b1": 1.0, "b2": 0.0}}
+    saw = {"old": {"b1": False, "b2": False, "b3": False}, "new": {"b1": True, "b2": True, "b3": False},
+           "newer": {"b1": True, "b2": True, "b3": True}}
+    found = same_questions(wins, saw, {"b1": "large", "b2": "large", "b3": "large"})
+    # b1: 1.0 against 0.0; b2: 0.5 against 1.0; nobody who answered b3 had seen it
+    assert found["saw_it"]["mean"] == 0.75 and found["did_not"]["mean"] == 0.5
+    assert found["difference"]["mean"] == 0.25 and found["difference"]["n"] == 2
 
 
 def test_size_groups_count_equally():

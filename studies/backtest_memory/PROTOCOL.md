@@ -82,3 +82,5 @@ windows show how much that is worth.
 - Same time: `identify` with scaled amounts is asked of Opus 5 and Haiku 5.5 too, not only of Opus 5.6.
 - Not mentioned above: Claude Code adds today's date (22 December 2026) to every prompt, so in every condition a model could tell that the
   years in question are over.
+- 2026-12-22, about an hour later: the first `recall_forced` answers showed that models do know some figures to which they answer "null".
+  The condition is therefore asked for all seven windows, not only for 2026.

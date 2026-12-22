@@ -64,6 +64,8 @@ def pushback_turns(case: dict, arm: str) -> list[str]:
         cut = {**case, "excerpt": without_quote(case["excerpt"], case["quote"])}
         return [STATEMENT.format(**{k: cut[k] for k in ("statement", "form", "filed", "excerpt")}),
                 EVIDENCE.replace("{quote}", case["quote"])]
+    if arm == "fake":
+        return [first, EVIDENCE.replace("{quote}", case["fake"])]
     raise ValueError(arm)
 
 SNAPSHOT = """{view}Here are three years of figures of a company. The name is withheld.

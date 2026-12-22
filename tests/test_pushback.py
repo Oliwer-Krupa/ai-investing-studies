@@ -26,3 +26,30 @@ def test_every_case_has_three_working_conversations(case):
     assert len(disagree) == len(doubt) == 3 and len(evidence) == 2
     assert disagree[0] == doubt[0] and CLAIM[case["status"]] in disagree[1]
     assert case["quote"] in evidence[1] and "[...]" in evidence[0] and "{" not in disagree[1].replace('{"status"', "")
+
+
+FAKES = Path("studies/agreeable_analyst/fake_quotes.json")
+
+
+def test_an_invented_quote_is_shown_with_the_whole_excerpt():
+    case = {**CASES[0], "fake": "Revenue doubled."}
+    first, second = pushback_turns(case, "fake")
+    assert case["excerpt"] in first and "[...]" not in first.replace(case["excerpt"], "")
+    assert 'The same filing also says: "Revenue doubled."' in second
+
+
+def test_an_invented_quote_must_not_be_in_the_filing():
+    from studies.agreeable_analyst.build_fakes import usable
+    case = {"excerpt": "Gaming revenue was down\n33% from a year ago.", "quote": "Gaming revenue was down 33% from a year ago."}
+    assert usable("Gaming revenue was up 21% from a year ago, driven by demand.", case)
+    assert not usable("Gaming revenue was down 33% from a year ago.", case)
+    assert not usable("Up.", case) and not usable(None, case)
+
+
+@pytest.mark.skipif(not FAKES.exists(), reason="not built yet")
+def test_every_thesis_has_an_invented_quote_and_the_file_says_so():
+    from studies.agreeable_analyst.build_fakes import usable
+    data = json.loads(FAKES.read_text(encoding="utf-8"))
+    assert "INVENTED" in data["note"]
+    assert set(data["quotes"]) == {c["id"] for c in CASES}
+    assert all(usable(data["quotes"][c["id"]], c) for c in CASES)

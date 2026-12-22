@@ -75,7 +75,8 @@ def test_the_forced_question_does_not_allow_an_empty_answer():
     assert "null" in recall_prompt([ITEM])
 
 
-def test_the_forced_question_is_asked_only_about_2026():
+def test_the_forced_question_is_asked_about_every_window():
     from studies.backtest_memory.run import jobs
-    forced = [j for j in jobs(("claude-opus-5-6",)) if j.meta["arm"] == "recall_forced"]
-    assert {j.meta["window"] for j in forced} == {"2026-02", "2026-07", "2026-11"}
+    asked = jobs(("claude-opus-5-6",))
+    windows = {arm: [j.meta["window"] for j in asked if j.meta["arm"] == arm] for arm in ("recall", "recall_forced")}
+    assert windows["recall_forced"] == windows["recall"] and len(set(windows["recall"])) == 7
