@@ -61,6 +61,21 @@ def hits(found: list[tuple[int, bool]]) -> dict[str, Any]:
     return {"share": share(found), "interval": share_interval(found), "n": len(found)}
 
 
+def average_growth(df: pd.DataFrame, years: int, rate: float) -> dict[str, list[tuple[int, bool]]]:
+    """Did revenue grow by `rate` a year on average over the next `years`? After a year with such growth, and after any."""
+    revenue = {(c, y): r for c, y, r in zip(df["cik"], df["fy"], df["revenue"])}
+    found: dict[str, list[tuple[int, bool]]] = {"after a fast year": [], "after any year": []}
+    for c, y, now, before, ok in zip(df["cik"], df["fy"], df["revenue"], df["revenue_prior"], df["start"]):
+        later = revenue.get((c, y + years))
+        if not ok or later is None or math.isnan(later) or not before > 0:
+            continue
+        hit = (c, bool(later >= now * (1 + rate) ** years * (1 - 1e-12)))
+        found["after any year"].append(hit)
+        if now / before - 1 >= rate - 1e-12:
+            found["after a fast year"].append(hit)
+    return found
+
+
 def main() -> None:
     panel = pd.read_csv("data/panel.csv.gz", dtype={"sic": str})
     base = prepare(panel)
@@ -77,6 +92,7 @@ def main() -> None:
         entry["next_year_when_not_true_now"] = hits(after_false(df))
         entry["after_break"] = {n: hits(after_break(df, n)) for n in (1, 3)}
         results["main"][code] = entry
+    results["average_growth_20"] = {n: {who: hits(h) for who, h in average_growth(base, n, 0.20).items()} for n in (3, 5, 10)}
     variants = {
         "revenue of at least $1B": lambda code: states(prepare(panel, min_revenue=1e9), code),
         "financials included": lambda code: states(prepare(panel, financials=True), code),
@@ -103,6 +119,8 @@ def main() -> None:
         print("   track record:", {n: f"{100 * h['share']:.0f}% (n={h['n']})" for n, h in e["track_record"].items()},
               "after break:", {n: f"{100 * h['share']:.0f}%" for n, h in e["after_break"].items()},
               "point:", {n: f"{100 * h['share']:.0f}%" for n, h in e["point_in_time"].items()})
+    for n, entry in results["average_growth_20"].items():
+        print(f"20% a year on average over {n} years:", {who: f"{100 * h['share']:.0f}% (n={h['n']})" for who, h in entry.items()})
     for name, entries in results["robustness"].items():
         print(name)
         for code, e in entries.items():

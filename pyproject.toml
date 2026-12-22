@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8.0"]
+dev = ["markdown>=3.7", "pytest>=8.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

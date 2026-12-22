@@ -1,0 +1,51 @@
+<section class="play" id="quiz">
+<div class="table-top">
+<div class="question">
+<p class="progress" id="progress"></p>
+<h1 id="ask"></h1>
+</div>
+<svg class="board" id="board" viewBox="0 0 300 300" role="img" aria-label="One hundred dots, one per company"></svg>
+<div class="controls">
+<div id="guessing">
+<div class="pick">
+<output id="number" for="slider">50</output>
+<input id="slider" type="range" min="0" max="100" value="50" aria-label="Your guess, out of 100 companies">
+</div>
+<button id="reveal" type="button">Show what happened</button>
+<button id="skip" type="button" class="plain">Skip to the numbers</button>
+</div>
+<div class="answer" id="answer" aria-live="polite" hidden></div>
+<button id="next" type="button" hidden>Next question</button>
+</div>
+</div>
+</section>
+
+<section class="play score" id="score" hidden>
+<h1 id="verdict"></h1>
+<p class="legend"><span><i class="key truth"></i>What happened</span><span><i class="key you"></i>You</span><span><i class="key model"></i>Opus 5.6, from memory</span></p>
+<div id="rows"></div>
+<p><button id="copy" type="button">Copy my result</button> <button id="again" type="button" class="plain">Start again</button></p>
+</section>
+
+<section class="lookup" id="lookup" hidden>
+<div>
+<h2>How often does this kind of reason hold?</h2>
+<p>Pick the reason you own a company for and the number of years you want to hold it.</p>
+<label for="reason">The reason</label>
+<select id="reason"></select>
+<label for="years">Years from now: <span id="years-shown">3</span></label>
+<input id="years" type="range" min="1" max="10" value="3">
+<p class="found" id="found" aria-live="polite"></p>
+</div>
+<svg class="board" id="lookup-board" viewBox="0 0 300 300" role="img" aria-label="One hundred dots, one per company"></svg>
+</section>
+
+<article>
+<h2>Where the numbers come from</h2>
+<p>From the annual reports of {{companies}} US-listed companies outside finance, fiscal years 2010 to 2025, as filed with the SEC. Companies that later disappeared are
+included for as long as they reported. "Holds" means true in every single year. The averages say nothing about any one company, and nothing about its share price.</p>
+<p>Opus 5.6 answered the same ten questions ten times each, without data or tools. The board shows its middle answer. The full method, the checks and the limits are in
+<a href="../thesis-half-life/">the half-life of an investment thesis</a>.</p>
+</article>
+<script id="data" type="application/json">{{data}}</script>
+<script src="../guess.js"></script>

@@ -9,19 +9,23 @@
 
 Take all company-years in which a thesis was true. In how many has it stayed true **every year** since?
 
-| Thesis | 1 year | 2 years | 3 years | 5 years | 10 years | Half-life |
-|---|---|---|---|---|---|---|
-| Revenue grows at least 20% a year | 42% | 18% | 11% | 4% | 0.4% | **1 year** |
-| Operating margin keeps expanding | 50% | 24% | 11% | 3% | 0% | **1 year** |
-| Revenue grows at least 10% a year | 55% | 29% | 19% | 9% | 3% | **2 years** |
-| Revenue keeps growing at all | 76% | 58% | 46% | 30% | 12% | **3 years** |
-| Operating margin stays at 20% or more | 76% | 62% | 53% | 41% | 26% | **4 years** |
-| It generates free cash flow | 88% | 80% | 74% | 66% | 50% | **10 years** |
-| It makes an operating profit | 90% | 82% | 77% | 67% | 50% | **over 10 years** |
+| Thesis | 1 year | 2 years | 3 years | 5 years | 10 years | Half are broken within | For comparison: true in |
+|---|---|---|---|---|---|---|---|
+| Revenue grows at least 20% a year | 42% | 18% | 11% | 4% | 0.4% | **1 year** | 22% |
+| Operating margin keeps expanding | 50% | 24% | 11% | 3% | 0% | **1 year** | 52% |
+| Revenue grows at least 10% a year | 55% | 29% | 19% | 9% | 3% | **2 years** | 40% |
+| Revenue keeps growing at all | 76% | 58% | 46% | 30% | 12% | **3 years** | 72% |
+| Operating margin stays at 20% or more | 76% | 62% | 53% | 41% | 26% | **4 years** | 14% |
+| It generates free cash flow | 88% | 80% | 74% | 66% | 50% | **10 years** (6 at worst) | 76% |
+| It makes an operating profit | 90% | 82% | 77% | 67% | 50% | **over 10 years** (6 at worst) | 77% |
 
-The half-life is the first year in which fewer than half are unbroken. 95% intervals are about ±1 to ±5 points and are in
-[results.json](results.json).
+"Half are broken within" is the half-life: the first year in which fewer than half are unbroken. The last column is the share of *all* company-years in which the thesis is true. "At worst" counts every company that stopped reporting as a broken thesis
+(more [below](#does-it-hold-up)). 95% intervals are about ±1 to ±5 points and are in [results.json](results.json).
 
+- **Fast growth rarely lasts, but it does mean something.** A company that has just grown 20% is almost twice as likely as an average one to do it next year (42%
+  against 22%). It is still more likely not to.
+- **One slow year is not the whole story, and forgiving it changes little.** Ask instead whether revenue grew 20% a year *on average*: 26% of fast growers manage it over the next
+  three years, 23% over five and 11% over ten (any company: 12%, 8% and 4%).
 - **"Margins keep expanding" is a coin flip.** 50%, 24%, 11%: a fair coin gives 50%, 25%, 12.5%. The margin rises next year in 50% of cases when it has just
   risen, and in 53% when it has just fallen.
 - **When fast growth ends, it rarely comes straight back.** After growth drops below 20%, 14% of companies are back above it a year later. 40% manage it
@@ -64,8 +68,9 @@ that point on. If every one of them counted as a broken thesis, the half-life of
 
 ## Do AI models know this?
 
-Three Claude models were asked the same questions in words, with no tools and no data, ten times each. The expectation was that they overestimate how long growth lasts. **They do not.** Half of Opus 5.6's
-answers are within about two points of the truth.
+Three Claude models were asked the same questions in words, with no tools and no data, ten times each. The expectation was that they overestimate how long growth lasts. **They do not.** Opus 5.6
+is within two points of the truth on five of the ten questions, and misses by 4 points on average. Tables of such base rates have been published before, so
+the models may have read some.
 
 | Question | Data | Opus 5.6 | Sonnet 5.6 | Haiku 5.5 |
 |---|---|---|---|---|

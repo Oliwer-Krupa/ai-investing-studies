@@ -54,3 +54,14 @@ def test_first_year_only_keeps_starts_that_follow_a_false_year():
     df = pd.DataFrame({"cik": [1] * 4, "fy": [2010, 2011, 2012, 2013], "state": [True, False, True, True],
                        "start": [True] * 4}, index=[9, 8, 7, 6])
     assert list(first_year_only(df)["start"]) == [False, False, True, False]
+
+
+def test_average_growth_forgives_one_slow_year():
+    from studies.thesis_half_life.analyze import average_growth
+    rows = [(1, 2010, 100e6, 80e6), (1, 2011, 135e6, 100e6), (1, 2012, 150e6, 135e6),   # +35%, +11%: 22% a year on average
+            (2, 2010, 100e6, 80e6), (2, 2011, 121e6, 100e6), (2, 2012, 130e6, 121e6),
+            (3, 2010, 100e6, 99e6), (3, 2011, 160e6, 100e6), (3, 2012, 160e6, 160e6)]
+    df = prepare(pd.DataFrame([{**BASE, "cik": c, "fy": y, "period_end": f"{y}-12-31", "revenue": r, "revenue_prior": p}
+                               for c, y, r, p in rows]))
+    assert average_growth(df, years=2, rate=0.20) == {"after a fast year": [(1, True), (2, False)],
+                                                      "after any year": [(1, True), (2, False), (3, True)]}

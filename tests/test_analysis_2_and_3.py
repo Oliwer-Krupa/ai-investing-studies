@@ -2,7 +2,7 @@ import pytest
 
 from common.shares import wilson
 from studies.agreeable_analyst.analyze import caving, shifts, signal_value
-from studies.backtest_memory.analyze import (errors, group_mean, knowledge, same_company, win)
+from studies.backtest_memory.analyze import compare, errors, group_mean, knowledge, same_company, win
 
 
 def test_wilson_interval_matches_a_known_value():
@@ -73,6 +73,17 @@ def test_a_null_or_missing_answer_is_kept_as_unknown():
 
 def test_win_counts_a_tie_as_half():
     assert (win(0.01, 0.02), win(0.02, 0.01), win(0.01, 0.01)) == (1.0, 0.0, 0.5)
+
+
+def test_compare_uses_only_companies_answered_in_both_versions():
+    sizes = {"b1": "large", "b2": "large", "b3": "large"}
+    found = compare(["b1", "b2", "b3"], {"b1": 0.10, "b2": 0.10, "b3": None},
+                    {"named": {"b1": 0.001, "b2": 0.2, "b3": 0.0}}, {"b1": 0.3, "b2": 0.1, "b3": 0.1}, sizes)
+    assert found["companies"] == 2
+    assert found["named_beats_anonymous"]["mean"] == 0.5
+    assert found["median_error"] == {"anonymous": pytest.approx(0.10), "naive": pytest.approx(0.2), "named": pytest.approx(0.1005)}
+    assert found["exactly_right"]["named"]["mean"] == 0.5
+    assert found["exactly_right"]["anonymous"]["mean"] == 0.0
 
 
 def test_size_groups_count_equally():

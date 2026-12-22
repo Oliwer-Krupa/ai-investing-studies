@@ -1533,6 +1533,62 @@
    }
   }
  },
+ "average_growth_20": {
+  "3": {
+   "after a fast year": {
+    "share": 0.2557,
+    "interval": [
+     0.2383,
+     0.2729
+    ],
+    "n": 5182
+   },
+   "after any year": {
+    "share": 0.1218,
+    "interval": [
+     0.1144,
+     0.13
+    ],
+    "n": 22092
+   }
+  },
+  "5": {
+   "after a fast year": {
+    "share": 0.2276,
+    "interval": [
+     0.2044,
+     0.2511
+    ],
+    "n": 3133
+   },
+   "after any year": {
+    "share": 0.0839,
+    "interval": [
+     0.0762,
+     0.092
+    ],
+    "n": 16405
+   }
+  },
+  "10": {
+   "after a fast year": {
+    "share": 0.1135,
+    "interval": [
+     0.0863,
+     0.1413
+    ],
+    "n": 1278
+   },
+   "after any year": {
+    "share": 0.0359,
+    "interval": [
+     0.0281,
+     0.0439
+    ],
+    "n": 6742
+   }
+  }
+ },
  "robustness": {
   "revenue of at least $1B": {
    "growth20": {

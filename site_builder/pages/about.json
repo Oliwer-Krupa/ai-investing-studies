@@ -1,0 +1,7 @@
+{
+ "home": {"title": "AI and investing studies", "description": "Three small, open studies on investment theses and on how far you can trust an AI model with them."},
+ "guess": {"title": "How often do reasons to own a stock hold up?", "description": "Ten questions about 100 companies. Guess, see what happened, and compare yourself with an AI model."},
+ "thesis-half-life": {"description": "How long eight common reasons to own a stock stay true, in 4,148 US companies.", "picture": "half_life.png"},
+ "backtest-memory": {"description": "Six Claude models, 638 annual reports: what the model already knows about the years you test it on.", "picture": "recall.png"},
+ "agreeable-analyst": {"description": "Six Claude models, 63 investment theses: what happens when the investor disagrees.", "picture": "caving.png"}
+}

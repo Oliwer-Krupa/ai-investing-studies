@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{url}}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{picture}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%230e3d7e'/><circle cx='5' cy='5' r='2' fill='white'/><circle cx='11' cy='5' r='2' fill='white'/><circle cx='5' cy='11' r='2' fill='white'/><circle cx='11' cy='11' r='1.6' fill='none' stroke='white' stroke-opacity='.6'/></svg>">
+<link rel="stylesheet" href="{{root}}style.css">
+</head>
+<body class="{{page}}">
+<header>
+<a class="home" href="{{root}}">AI and investing studies</a>
+<nav>
+<a href="{{root}}guess/">Guess the odds</a>
+<a href="{{root}}thesis-half-life/">Theses</a>
+<a href="{{root}}backtest-memory/">Backtests</a>
+<a href="{{root}}agreeable-analyst/">Agreement</a>
+<a href="{{repo}}">Code and data</a>
+</nav>
+</header>
+<main>
+{{body}}
+</main>
+<footer>
+<p>The studies were planned, run and written up with Claude Code. Every protocol, raw answer and script is in <a href="{{repo}}">the repository</a>,
+so you can check them. Nothing here is investment advice.</p>
+</footer>
+</body>
+</html>
