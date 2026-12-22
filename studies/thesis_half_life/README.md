@@ -101,8 +101,9 @@ So a useful question for an AI model may be "how often does this kind of thesis 
 
 ## A wider table
 
-[base_rates.json](base_rates.json) answers the same question for ten metrics and every whole-percent threshold that at least 500 company-years of 200 companies met. Some rows
-that the report does not have:
+[base_rates.json](base_rates.json) answers the same question for ten metrics at whole-percent thresholds: revenue growth up to 50%, and margins up to the level at which fewer than
+500 company-years or 200 companies are left or the five-year figure is uncertain by more than about 10 points. Changes of a margin and dollar amounts are only split at zero. Some rows that the
+report does not have:
 
 | Thesis | 1 year | 3 years | 5 years | For comparison: true in |
 |---|---|---|---|---|
@@ -113,7 +114,7 @@ that the report does not have:
 
 High gross margins last longest of all: they say more about the kind of business than about a good year. Only 56% of company-years state a gross profit, so those rows describe
 the companies that report one. This table was made after the report, for [thesis-keeper](https://github.com/Oliwer-Krupa/thesis-keeper), and is not part of the protocol. Its extra
-figures were checked in 40 more reports: all four matched in all 40 ([the list](verified_sample_base_rates.csv); 35 reports by script alone, in the other five the missing figures were looked up in the full filing).
+figures were checked in 40 more reports: all four matched in all 40 ([the list](verified_sample_base_rates.csv); in 35 reports the script found all four, in the other five the missing ones were looked up in the full filing).
 
 ## Limits
 

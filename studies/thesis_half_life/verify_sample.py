@@ -57,7 +57,7 @@ def find_line(lines: list[str], now: float, before: float) -> str | None:
         for b in shapes(before):
             for line in lines:
                 numbers = re.findall(r"\d[\d,]*(?:\.\d+)?", line)
-                if a in numbers and b in numbers and len(line) < 400:
+                if a in numbers and b in numbers[numbers.index(a) + 1:] and len(line) < 400:
                     return line[:160]
     return None
 

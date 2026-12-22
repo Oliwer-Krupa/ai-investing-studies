@@ -309,8 +309,9 @@ the models may have read some.</p>
 <p>(Median of ten answers; <a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/intuition.json">the exact questions and ranges</a>.) The largest mistake they share: all three think that high margins last longer than they do.
 So a useful question for an AI model may be "how often does this kind of thesis hold?", not only "does it hold for my company?".</p>
 <h2 id="a-wider-table">A wider table</h2>
-<p><a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/base_rates.json">base_rates.json</a> answers the same question for ten metrics and every whole-percent threshold that at least 500 company-years of 200 companies met. Some rows
-that the report does not have:</p>
+<p><a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/base_rates.json">base_rates.json</a> answers the same question for ten metrics at whole-percent thresholds: revenue growth up to 50%, and margins up to the level at which fewer than
+500 company-years or 200 companies are left or the five-year figure is uncertain by more than about 10 points. Changes of a margin and dollar amounts are only split at zero. Some rows that the
+report does not have:</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -354,7 +355,7 @@ that the report does not have:</p>
 </table></div>
 <p>High gross margins last longest of all: they say more about the kind of business than about a good year. Only 56% of company-years state a gross profit, so those rows describe
 the companies that report one. This table was made after the report, for <a href="https://github.com/Oliwer-Krupa/thesis-keeper">thesis-keeper</a>, and is not part of the protocol. Its extra
-figures were checked in 40 more reports: all four matched in all 40 (<a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/verified_sample_base_rates.csv">the list</a>; 35 reports by script alone, in the other five the missing figures were looked up in the full filing).</p>
+figures were checked in 40 more reports: all four matched in all 40 (<a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/verified_sample_base_rates.csv">the list</a>; in 35 reports the script found all four, in the other five the missing ones were looked up in the full filing).</p>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>No prices, so nothing about returns.</li>

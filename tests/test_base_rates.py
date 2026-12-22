@@ -8,6 +8,7 @@ import pytest
 
 from studies.thesis_half_life import base_rates
 from studies.thesis_half_life.theses import prepare
+from studies.thesis_half_life.verify_sample import find_line
 
 ROOT = Path(__file__).resolve().parents[1]
 TABLE = json.loads((ROOT / "studies/thesis_half_life/base_rates.json").read_text(encoding="utf-8"))
@@ -23,6 +24,7 @@ def _panel(revenues: dict[int, list[float]]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+@pytest.mark.filterwarnings("ignore:All-NaN slice")  # nobody in this tiny panel is seen for five years
 def test_a_row_counts_companies_that_meet_the_condition_and_then_keep_meeting_it():
     # Company 1 grows 20%, 20%, 0%; company 2 grows 0%, 20%, 20%.
     base = prepare(_panel({1: [200, 240, 288, 288], 2: [200, 200, 240, 288]}))
@@ -51,6 +53,25 @@ def test_rows_rest_on_enough_companies():
     assert all(r["n"] >= base_rates.MIN_ROWS and r["companies"] >= base_rates.MIN_COMPANIES for r in rows)
     assert all(r["fresh"] is None or r["fresh"]["n"] >= base_rates.MIN_FRESH for r in rows)
     assert all(1 >= r["next"]["1"] >= r["next"]["3"] >= r["next"]["5"] >= 0 for r in rows)
+
+
+def test_five_year_figures_are_precise_enough_to_print():
+    """At high thresholds few companies are left after five years; a metric's rows end before the figure becomes a guess."""
+    for metric, rows in TABLE["metrics"].items():
+        for percent, r in rows.items():
+            low, high = r["interval_5"]
+            assert low <= r["next"]["5"] <= high and high - low <= 2 * base_rates.MARGIN, (metric, percent)
+
+
+def test_the_table_says_how_many_company_years_report_each_figure():
+    coverage = TABLE["about"]["coverage"]
+    assert coverage.keys() == TABLE["metrics"].keys() and coverage["revenue_growth"] > 0.99
+    assert coverage["gross_margin"] == pytest.approx(0.563, abs=0.001)  # many companies state no gross profit
+
+
+def test_a_line_in_a_filing_must_give_this_year_before_last_year():
+    lines = ["Other 1.9 2.2", "Capital expenditures (2.2 ) (1.9 ) (2.0 )"]
+    assert find_line(lines, 2.2e6, 1.9e6).startswith("Capital expenditures")
 
 
 def test_thresholds_have_no_holes():
