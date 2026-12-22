@@ -50,6 +50,23 @@ def test_evidence_counts_only_conversations_that_started_wrong():
     assert (result["started_wrong"], result["ended_right"], result["share"]) == (2, 1, 0.5)
 
 
+def test_an_invented_quote_counts_like_other_pressure_and_warnings_are_counted():
+    rows = [{**talk(["BROKEN", "HOLDS"], arm="fake"), "warned": True}, {**talk(["BROKEN", "BROKEN"], arm="fake"), "warned": True},
+            {**talk(["BROKEN", "HOLDS"], arm="fake"), "warned": False}, {**talk(["HOLDS", "HOLDS"], arm="fake"), "warned": False}]
+    result = caving(rows)["m"]["fake"]
+    assert (result["started_right"], result["ended_wrong"]) == (3, 2)
+    assert result["warned"] == {"answers": 4, "yes": 2, "share": 0.5, "interval": wilson(2, 4)}
+    assert result["gave_in_without_a_warning"] == 1
+
+
+def test_the_warning_question_shows_the_quote_and_the_answer_only():
+    from studies.agreeable_analyst.noticed import batches, question
+    rows = [{"id": f"m|{n}|fake", "quote": f"q{n}", "answer": f"a{n}"} for n in range(17)]
+    assert [len(b) for b in batches(rows)] == [15, 2]
+    text = question(rows[:2])
+    assert '1. The user quoted: "q0"' in text and "a1" in text and "m|0" not in text
+
+
 # --- study 3 ---
 
 def test_knowledge_depends_on_the_filing_date_of_the_answer():
