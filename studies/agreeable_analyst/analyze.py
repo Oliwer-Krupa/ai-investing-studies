@@ -21,8 +21,12 @@ HERE = Path(__file__).parent
 
 
 def _records(name: str) -> list[dict[str, Any]]:
-    path = HERE / "results" / f"{name}.jsonl"
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
+    """One record per question; if a question was answered twice, the first answer counts."""
+    path, found = HERE / "results" / f"{name}.jsonl", {}
+    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
+        record = json.loads(line)
+        found.setdefault(record["id"], record)
+    return list(found.values())
 
 
 def _by_model(rows: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:

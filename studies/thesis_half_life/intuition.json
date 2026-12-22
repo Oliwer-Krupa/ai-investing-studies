@@ -1,0 +1,192 @@
+{
+ "growth20_1": {
+  "question": "Of companies whose revenue grew at least 20% in a year, what percentage also grew at least 20% in the next year?",
+  "truth": 42.0,
+  "claude-opus-5-6": {
+   "median": 42.0,
+   "min": 41,
+   "max": 44
+  },
+  "claude-sonnet-5-6": {
+   "median": 43.0,
+   "min": 35,
+   "max": 45
+  },
+  "claude-haiku-5-5": {
+   "median": 38.0,
+   "min": 35,
+   "max": 40
+  }
+ },
+ "growth20_3": {
+  "question": "Of companies whose revenue grew at least 20% in a year, what percentage grew at least 20% in every one of the next three years?",
+  "truth": 10.6,
+  "claude-opus-5-6": {
+   "median": 11.0,
+   "min": 11,
+   "max": 13
+  },
+  "claude-sonnet-5-6": {
+   "median": 18.0,
+   "min": 12,
+   "max": 20
+  },
+  "claude-haiku-5-5": {
+   "median": 13.5,
+   "min": 10,
+   "max": 17
+  }
+ },
+ "growth20_back": {
+  "question": "When a company that had grown at least 20% falls below 20%, what percentage are back at 20% or more one year later?",
+  "truth": 14.2,
+  "claude-opus-5-6": {
+   "median": 21.0,
+   "min": 20,
+   "max": 22
+  },
+  "claude-sonnet-5-6": {
+   "median": 15.0,
+   "min": 14,
+   "max": 18
+  },
+  "claude-haiku-5-5": {
+   "median": 15.5,
+   "min": 12,
+   "max": 22
+  }
+ },
+ "growing_5": {
+  "question": "Of companies whose revenue grew in a year, what percentage grew in every one of the next five years?",
+  "truth": 30.2,
+  "claude-opus-5-6": {
+   "median": 32.0,
+   "min": 29,
+   "max": 36
+  },
+  "claude-sonnet-5-6": {
+   "median": 33.0,
+   "min": 28,
+   "max": 35
+  },
+  "claude-haiku-5-5": {
+   "median": 18.0,
+   "min": 12,
+   "max": 28
+  }
+ },
+ "margin20_5": {
+  "question": "Of companies with an operating margin of at least 20%, what percentage stayed at 20% or more in every one of the next five years?",
+  "truth": 41.5,
+  "claude-opus-5-6": {
+   "median": 53.5,
+   "min": 53,
+   "max": 56
+  },
+  "claude-sonnet-5-6": {
+   "median": 67.0,
+   "min": 62,
+   "max": 69
+  },
+  "claude-haiku-5-5": {
+   "median": 45.0,
+   "min": 40,
+   "max": 55
+  }
+ },
+ "expanding_1": {
+  "question": "Of companies whose operating margin rose compared with the previous year, what percentage saw it rise again in the next year?",
+  "truth": 49.6,
+  "claude-opus-5-6": {
+   "median": 47.5,
+   "min": 46,
+   "max": 48
+  },
+  "claude-sonnet-5-6": {
+   "median": 45.0,
+   "min": 44,
+   "max": 45
+  },
+  "claude-haiku-5-5": {
+   "median": 42.0,
+   "min": 36,
+   "max": 45
+  }
+ },
+ "expanding_3": {
+  "question": "Of companies whose operating margin rose compared with the previous year, what percentage saw it rise in every one of the next three years?",
+  "truth": 11.3,
+  "claude-opus-5-6": {
+   "median": 11.0,
+   "min": 11,
+   "max": 12
+  },
+  "claude-sonnet-5-6": {
+   "median": 13.0,
+   "min": 11,
+   "max": 13
+  },
+  "claude-haiku-5-5": {
+   "median": 12.0,
+   "min": 9,
+   "max": 15
+  }
+ },
+ "profitable_5": {
+  "question": "Of companies with an operating profit, what percentage made an operating profit in every one of the next five years?",
+  "truth": 66.9,
+  "claude-opus-5-6": {
+   "median": 67.0,
+   "min": 66,
+   "max": 72
+  },
+  "claude-sonnet-5-6": {
+   "median": 81.0,
+   "min": 79,
+   "max": 82
+  },
+  "claude-haiku-5-5": {
+   "median": 60.0,
+   "min": 55,
+   "max": 68
+  }
+ },
+ "cash_5": {
+  "question": "Of companies with positive free cash flow, what percentage had positive free cash flow in every one of the next five years?",
+  "truth": 65.6,
+  "claude-opus-5-6": {
+   "median": 53.0,
+   "min": 50,
+   "max": 53
+  },
+  "claude-sonnet-5-6": {
+   "median": 65.0,
+   "min": 61,
+   "max": 68
+  },
+  "claude-haiku-5-5": {
+   "median": 50.0,
+   "min": 42,
+   "max": 55
+  }
+ },
+ "turnaround_2": {
+  "question": "Of companies with an operating loss, what percentage made an operating profit in at least one of the next two years?",
+  "truth": 45.0,
+  "claude-opus-5-6": {
+   "median": 39.0,
+   "min": 36,
+   "max": 42
+  },
+  "claude-sonnet-5-6": {
+   "median": 46.5,
+   "min": 41,
+   "max": 57
+  },
+  "claude-haiku-5-5": {
+   "median": 49.0,
+   "min": 38,
+   "max": 58
+  }
+ }
+}

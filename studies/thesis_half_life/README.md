@@ -1,0 +1,110 @@
+# The half-life of an investment thesis
+
+**How long does a reason to own a stock stay true?** I checked eight common ones against every annual report filed in machine-readable form with the SEC:
+4,148 US-listed companies, fiscal years 2010 to 2025, including the ones that no longer exist.
+
+![Share of theses still unbroken after each year](half_life.png)
+
+## What I found
+
+Take all company-years in which a thesis was true. In how many has it stayed true **every year** since?
+
+| Thesis | 1 year | 2 years | 3 years | 5 years | 10 years | Half-life |
+|---|---|---|---|---|---|---|
+| Revenue grows at least 20% a year | 42% | 18% | 11% | 4% | 0.4% | **1 year** |
+| Operating margin keeps expanding | 50% | 24% | 11% | 3% | 0% | **1 year** |
+| Revenue grows at least 10% a year | 55% | 29% | 19% | 9% | 3% | **2 years** |
+| Revenue keeps growing at all | 76% | 58% | 46% | 30% | 12% | **3 years** |
+| Operating margin stays at 20% or more | 76% | 62% | 53% | 41% | 26% | **4 years** |
+| It generates free cash flow | 88% | 80% | 74% | 66% | 50% | **10 years** |
+| It makes an operating profit | 90% | 82% | 77% | 67% | 50% | **over 10 years** |
+
+The half-life is the first year in which fewer than half are unbroken. 95% intervals are about ±1 to ±5 points and are in
+[results.json](results.json).
+
+- **"Margins keep expanding" is a coin flip.** 50%, 24%, 11%: a fair coin gives 50%, 25%, 12.5%. Knowing that a margin rose this year tells you nothing
+  about whether it will rise next year.
+- **When fast growth ends, it rarely comes straight back.** After growth drops below 20%, 14% of companies are back above it a year later. 40% manage it
+  at least once within three years.
+- **A long record of growth helps less than it seems.** Among companies with three straight years of 20% growth, 38% deliver a fourth.
+- **A long record of quality helps a lot.** A company in its first year with a 20% margin keeps it next year 61% of the time. After five or more
+  years, 88% of the time.
+- **Losses are sticky.** Of companies with an operating loss, 45% make an operating profit in at least one of the next two years.
+
+What I take from it: a growth thesis should come with a plan for the day it breaks, because that day is usually near. That is a statement about how companies
+behave, not advice about any stock. A thesis can break and the shares can still do well.
+
+## What I expected, and where I was wrong
+
+I wrote seven expectations into [the protocol](PROTOCOL.md) before computing anything.
+
+| Expectation | Result |
+|---|---|
+| Fewer than half of fast growers repeat 20% the next year | Right: 42% |
+| High margin, profit and cash theses have a half-life of at least 5 years | **Wrong for the margin**: 4 years. Right for the other two |
+| Expanding margins are the most fragile, close to a coin flip | Half right: a coin flip, but 20% growth breaks even faster |
+| A longer record raises the odds, but 20% growth stays under 75% after three years | **Partly wrong**: 38% after three years, but the odds first fall in year two (24%) |
+| After 20% growth breaks, fewer than a third are back a year later | Right: 14% |
+| Fewer than half of loss-makers turn a profit within two years | Right: 45% |
+| AI models overestimate how long growth theses last (see below) | **Wrong** |
+
+## Does it hold up?
+
+The picture is the same in every check I listed in advance (only companies above $1B revenue, financial companies included, start years before and after 2017, only the first
+year of a streak, 2020-2021 left out): growth and margin-expansion theses go first, then "revenue grows" and high margins, and profit and cash last longest. Two things move:
+
+- Large companies (revenue above $1B) are steadier in profit and cash, but repeat 20% growth even less often: 34%.
+- Counting only the **first** year of a streak makes every thesis but margin expansion look more fragile. For example, the 20% margin falls to a half-life of 2 years.
+
+9% of fast-growth and 19% of profit observations end because the company stopped reporting: acquired, bankrupt or gone private. The main table leaves them out from
+that point on. If every one of them counted as a broken thesis, the half-life of profit and cash would drop to 6 years. The growth rows would not change.
+
+I also checked 40 random company-years against the text of the reports. Revenue matched in 40 and operating income in 40 (two companies looked up by hand, the rest by
+[script](verify_sample.py); [the list](verified_sample.csv)). In 91% of cases the next report repeats the same revenue to within 0.1%.
+
+## Do AI models know this?
+
+I asked three Claude models the same questions in words, with no tools and no data, ten times each. I expected them to overestimate how long growth lasts. **I was wrong.** Half of Opus 5.6's
+answers are within about two points of the truth.
+
+| Question | Data | Opus 5.6 | Sonnet 5.6 | Haiku 5.5 |
+|---|---|---|---|---|
+| 20% growth repeats next year | **42%** | 42% | 43% | 38% |
+| 20% growth in each of the next 3 years | **11%** | 11% | 18% | 14% |
+| Back at 20% a year after falling below | **14%** | 21% | 15% | 16% |
+| Revenue grows in each of the next 5 years | **30%** | 32% | 33% | 18% |
+| 20% margin kept for 5 years | **42%** | 54% | 67% | 45% |
+| Margin expands again next year | **50%** | 48% | 45% | 42% |
+| Margin expands 3 more years in a row | **11%** | 11% | 13% | 12% |
+| Operating profit in each of the next 5 years | **67%** | 67% | 81% | 60% |
+| Free cash flow in each of the next 5 years | **66%** | 53% | 65% | 50% |
+| Operating loss turns to profit within 2 years | **45%** | 39% | 46% | 49% |
+
+(Median of ten answers; [the exact questions and ranges](intuition.json).) The one consistent mistake: all three think that high margins last longer than they do.
+So a useful question for an AI model may be "how often does this kind of thesis hold?", not only "does it hold for my company?".
+
+## Limits
+
+- No prices, so nothing about returns.
+- Growth includes acquisitions. Currency and inflation are not removed.
+- About one company in six never tags operating income, so it is missing from the margin and profit rows. Companies that do not tag capital spending are missing from
+  the cash row.
+- The company's own fiscal year is the clock. A thesis checked every quarter would break sooner.
+- Machine-readable reports start in 2009-2011, so this is one period with one pandemic and one inflation wave.
+
+## Earlier work
+
+Michael Mauboussin's *The Base Rate Book* (Credit Suisse, 2016) is the classic source: growth rates of the 1,000 largest companies in the world, 1950-2015, adjusted for
+inflation. It shows how widely growth rates spread over 1, 3, 5 and 10 years. This study asks a narrower question that a shareholder faces every year, "is my reason still true?", for about 4,000
+US companies in recent years, and adds margins, cash flow, turnarounds and what happens after the break. Chan, Karceski and Lakonishok, *The Level and Persistence of Growth Rates* (Journal of
+Finance, 2003), found some persistence in sales growth and almost none in earnings growth.
+
+## Run it
+
+```
+uv sync
+uv run python -m studies.thesis_half_life.analyze      # 25 seconds, from data/panel.csv.gz
+uv run python -m studies.thesis_half_life.charts
+```
+
+To rebuild the panel from the SEC's archives (3 GB), see [common/build_panel.py](../../common/build_panel.py).

@@ -37,7 +37,7 @@ def main() -> None:
     ax.set_yticklabels([f"{y}%" for y in range(0, 101, 25)])
     ax.grid(axis="x", visible=False)
     universe = results["universe"]
-    titles(fig, "Most growth theses are dead within a year",
+    titles(fig, "\"It grows 20% a year\" usually stops being true within a year",
            "Share of companies for which the thesis has stayed true every single year since",
            f"SEC annual reports, fiscal years 2010-2025: {universe['companies']:,} US-listed non-financial companies with revenue of "
            "at least $100M.\nCompanies that stopped reporting are censored. Shading: 95% interval, resampling companies.")

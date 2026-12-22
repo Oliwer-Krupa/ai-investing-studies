@@ -58,7 +58,7 @@ def complete(answers: list[str]) -> bool:
 
 def ask() -> None:
     jobs = [Job(f"{m}|{r}", m, SYSTEM, [prompt()], "medium") for r in range(1, REPEATS + 1) for m in MODELS]
-    print("failed:", run_jobs(jobs, OUT, workers=2, check=complete))
+    print("failed:", run_jobs(jobs, OUT, workers=1, check=complete))
 
 
 def score() -> dict:
