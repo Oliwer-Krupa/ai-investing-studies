@@ -39,7 +39,7 @@ def main() -> None:
     universe = results["universe"]
     titles(fig, "\"It grows 20% a year\" usually stops being true within a year",
            "Share of companies for which the thesis has stayed true every single year since",
-           f"SEC annual reports, fiscal years 2010-2025: {universe['companies']:,} US-listed non-financial companies with revenue of "
+           f"SEC annual reports, fiscal years 2010-2025: {universe['companies']:,} US non-financial companies with revenue of "
            "at least $100M.\nCompanies that stopped reporting are censored. Shading: 95% interval, resampling companies.")
     fig.savefig(HERE / "half_life.png")
 

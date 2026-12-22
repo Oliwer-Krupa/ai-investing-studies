@@ -81,3 +81,8 @@ in 2009-2011, so this is one era with one pandemic. Nothing here is a statement 
   companies that somebody can hold a thesis about.
 - Same day, before any outcome: a year in which a needed figure is not tagged (about 17% of companies never tag operating
   income) counts as unknown. The observation is censored there, not counted as a break.
+- 2026-12-22, after the results were known, and written down here only after a review: two descriptive numbers were added, the share of companies
+  that grow 20% a year on average over 3, 5 and 10 years, and the share whose margin rises in the year after it fell. The "17%" in the line above
+  was wrong: in the main universe 4% of companies never tag operating income.
+- 2026-12-22, after an independent review by a second Claude session: the report now shows the half-lives for the first year of a streak next to the
+  main table, and the full track record by years. No number was recomputed.

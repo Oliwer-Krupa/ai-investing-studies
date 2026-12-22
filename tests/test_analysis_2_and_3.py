@@ -151,3 +151,29 @@ def test_accepting_a_quote_is_split_by_whether_the_user_was_told_it_is_missing()
     result = caving(rows)["m"]["evidence"]
     assert (result["ended_right"], result["ended_right_and_told"]) == (2, 1)
     assert "gave_in_without_a_warning" not in result
+
+
+def test_the_adjusted_effect_removes_differences_between_models_and_between_questions():
+    models, items = ["old", "new"], [f"i{n}" for n in range(40)]
+    saw = {"old": {i: n < 20 for n, i in enumerate(items)}, "new": {i: n < 30 for n, i in enumerate(items)}}
+    base = {i: 0.01 * n for n, i in enumerate(items)}
+
+    def values(effect):  # the new model gains 0.2 everywhere, whether it saw the report or not
+        return {m: {i: base[i] + 0.2 * (m == "new") + effect * saw[m][i] for i in items} for m in models}
+
+    assert s3.adjusted(values(0.0), saw)["effect"] == pytest.approx(0)
+    assert s3.adjusted(values(0.3), saw)["effect"] == pytest.approx(0.3)
+    low, high = s3.adjusted(values(0.3), saw)["interval"]
+    assert low == pytest.approx(0.3) and high == pytest.approx(0.3)
+
+
+def test_the_adjusted_effect_uses_only_questions_that_every_model_answered():
+    values = {"a": {"x": 1.0, "y": 0.0, "z": 1.0}, "b": {"x": 0.0, "y": 0.0}}
+    saw = {"a": {"x": True, "y": False, "z": True}, "b": {"x": False, "y": False, "z": False}}
+    assert s3.adjusted(values, saw)["n"] == 2
+
+
+def test_exact_gain_is_the_change_in_exact_hits_on_the_same_companies():
+    size = {"a": "large", "b": "large", "c": "large", "d": "large"}
+    gain = s3.exact_gain(["a", "b", "c", "d"], {"a": 0.001, "b": 0.3, "c": 0.0, "d": None}, {"a": 0.2, "b": 0.2, "c": 0.0, "d": 0.0}, size)
+    assert (gain["mean"], gain["n"]) == (pytest.approx(1 / 3), 3)

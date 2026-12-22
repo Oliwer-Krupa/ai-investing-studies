@@ -28,7 +28,8 @@
 </header>
 <main>
 <article><h1>The half-life of an investment thesis</h1><p><strong>How long does a reason to own a stock stay true?</strong> Eight common ones, checked against every annual report filed in machine-readable form with the SEC:
-4,148 US-listed companies, fiscal years 2010 to 2025, including the ones that no longer exist.</p>
+4,148 US companies with publicly held shares, fiscal years 2010 to 2025, including the ones that no longer exist.</p>
+<p>The study was planned, run and written by Claude (Opus 5.6) in Claude Code. The data and the code are here, so that you can check it.</p>
 <p><img alt="Share of theses still unbroken after each year" src="half_life.png" /></p>
 <h2 id="what-the-data-say">What the data say</h2>
 <p>Take all company-years in which a thesis was true. In how many has it stayed true <strong>every year</strong> since?</p>
@@ -93,7 +94,7 @@
 <td>53%</td>
 <td>41%</td>
 <td>26%</td>
-<td><strong>4 years</strong></td>
+<td><strong>4 years</strong> (3 at worst)</td>
 <td>14%</td>
 </tr>
 <tr>
@@ -118,8 +119,10 @@
 </tr>
 </tbody>
 </table></div>
-<p>"Half are broken within" is the half-life: the first year in which fewer than half are unbroken. The last column is the share of <em>all</em> company-years in which the thesis is true. "At worst" counts every company that stopped reporting as a broken thesis
+<p>"Half are broken within" is the half-life: the year by which more than half have broken. The last column is the share of <em>all</em> company-years in which the thesis is true. "At worst" counts every company that stopped reporting as a broken thesis
 (more <a href="#does-it-hold-up">below</a>). 95% intervals are about ±1 to ±5 points and are in <a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/results.json">results.json</a>.</p>
+<p><strong>The table describes mostly established companies.</strong> It counts every year in which a thesis is true, so a company with 15 profitable years counts 15 times. For a company in the <em>first</em> year of a streak most theses break sooner: half are broken within
+4 years for operating profit, 3 years for free cash flow and 2 years for the 20% margin.</p>
 <ul>
 <li><strong>Fast growth rarely lasts, but it does mean something.</strong> A company that has just grown 20% is almost twice as likely as an average one to do it next year (42%
   against 22%). It is still more likely not to.</li>
@@ -129,11 +132,39 @@
   risen, and in 53% when it has just fallen.</li>
 <li><strong>When fast growth ends, it rarely comes straight back.</strong> After growth drops below 20%, 14% of companies are back above it a year later. 40% manage it
   at least once within three years.</li>
-<li><strong>A long record of growth helps less than it seems.</strong> Among companies with three straight years of 20% growth, 38% deliver a fourth.</li>
-<li><strong>A long record of quality helps a lot.</strong> A company in its first year with a 20% margin keeps it next year 61% of the time. After five or more
-  years, 88% of the time.</li>
 <li><strong>Losses are sticky.</strong> Of companies with an operating loss, 45% make an operating profit in at least one of the next two years.</li>
 </ul>
+<p><strong>A longer record helps: for margins steadily, for growth only late.</strong> The chance of one more year, by the number of years in a row so far:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Years in a row</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5 or more</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20% growth</td>
+<td>37%</td>
+<td>24%</td>
+<td>38%</td>
+<td>48% (83 cases)</td>
+<td>58% (79 cases)</td>
+</tr>
+<tr>
+<td>20% margin</td>
+<td>61%</td>
+<td>66%</td>
+<td>76%</td>
+<td>85%</td>
+<td>88%</td>
+</tr>
+</tbody>
+</table></div>
 <p>The practical reading: a growth thesis should come with a plan for the day it breaks, because that day is usually near. That is a statement about how companies
 behave, not advice about any stock. A thesis can break and the shares can still do well.</p>
 <h2 id="expectations-and-which-were-wrong">Expectations, and which were wrong</h2>
@@ -152,7 +183,7 @@ behave, not advice about any stock. A thesis can break and the shares can still 
 </tr>
 <tr>
 <td>High margin, profit and cash theses have a half-life of at least 5 years</td>
-<td><strong>Wrong for the margin</strong>: 4 years. Right for the other two</td>
+<td><strong>Wrong for the margin</strong>: 4 years. Right for the other two in the main table, but not for the first year of a streak (4 and 3 years)</td>
 </tr>
 <tr>
 <td>Expanding margins are the most fragile, close to a coin flip</td>
@@ -177,14 +208,15 @@ behave, not advice about any stock. A thesis can break and the shares can still 
 </tbody>
 </table></div>
 <h2 id="does-it-hold-up">Does it hold up?</h2>
-<p>The picture is the same in every check listed in advance (only companies above $1B revenue, financial companies included, start years before and after 2017, only the first
-year of a streak, 2020-2021 left out): growth and margin-expansion theses go first, then "revenue grows" and high margins, and profit and cash last longest. Two things move:</p>
+<p>The order is the same in every check listed in advance (only companies above $1B revenue, financial companies included, start years before and after 2017, only the first
+year of a streak, 2020-2021 left out): growth and margin-expansion theses go first, then "revenue grows" and high margins, and profit and cash last longest. The numbers move in two of them:</p>
 <ul>
 <li>Large companies (revenue above $1B) are steadier in profit and cash, but repeat 20% growth even less often: 34%.</li>
-<li>Counting only the <strong>first</strong> year of a streak makes every thesis but margin expansion look more fragile. For example, the 20% margin falls to a half-life of 2 years.</li>
+<li>Counting only the <strong>first</strong> year of a streak shortens most half-lives: from over 10 years to 4 for profit, from 10 to 3 for cash, from 4 to 2 for the 20% margin.</li>
 </ul>
+<p>Other thresholds for growth give a similar picture: 48% repeat 15% growth the next year, 37% repeat 25% and 33% repeat 30%.</p>
 <p>9% of fast-growth and 19% of profit observations end because the company stopped reporting: acquired, bankrupt or gone private. The main table leaves them out from
-that point on. If every one of them counted as a broken thesis, the half-life of profit and cash would drop to 6 years. The growth rows would not change.</p>
+that point on. If every one of them counted as a broken thesis, the half-life of profit and cash would drop to 6 years and that of the 20% margin to 3. The growth rows would not change.</p>
 <p>40 random company-years were also checked against the text of the reports. Revenue matched in 40 and operating income in 40 (two companies looked up by hand, the rest by
 <a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/verify_sample.py">script</a>; <a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/verified_sample.csv">the list</a>). In 91% of cases the next report repeats the same revenue to within 0.1%.</p>
 <h2 id="do-ai-models-know-this">Do AI models know this?</h2>
@@ -274,14 +306,16 @@ the models may have read some.</p>
 </tr>
 </tbody>
 </table></div>
-<p>(Median of ten answers; <a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/intuition.json">the exact questions and ranges</a>.) The one consistent mistake: all three think that high margins last longer than they do.
+<p>(Median of ten answers; <a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/intuition.json">the exact questions and ranges</a>.) The largest mistake they share: all three think that high margins last longer than they do.
 So a useful question for an AI model may be "how often does this kind of thesis hold?", not only "does it hold for my company?".</p>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>No prices, so nothing about returns.</li>
 <li>Growth includes acquisitions. Currency and inflation are not removed.</li>
-<li>About one company in six never tags operating income, so it is missing from the margin and profit rows. Companies that do not tag capital spending are missing from
+<li>4% of the companies never tag operating income, and 7% of company-years lack it, so they are missing from the margin and profit rows. Companies that do not tag capital spending are missing from
   the cash row.</li>
+<li>In roughly 300 of 33,910 company-years the revenue figure is probably not the usual one, mostly utilities and companies that report sales with and without excise tax. Correcting them changes no number in the first table by more than one point.</li>
+<li>Two figures were added after the first results were known: growth of 20% a year <em>on average</em>, and the odds of a higher margin after a year in which it fell. They were not in <a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/studies/thesis_half_life/PROTOCOL.md">the protocol</a> in advance.</li>
 <li>The company's own fiscal year is the clock. A thesis checked every quarter would break sooner.</li>
 <li>Machine-readable reports start in 2009-2011, so this is one period with one pandemic and one inflation wave.</li>
 </ul>
@@ -298,7 +332,8 @@ uv run python -m studies.thesis_half_life.charts
 <p>To rebuild the panel from the SEC's archives (3 GB), see <a href="https://github.com/Oliwer-Krupa/ai-investing-studies/blob/main/common/build_panel.py">common/build_panel.py</a>.</p></article>
 </main>
 <footer>
-<p>The studies were planned, run and written up with Claude Code. Every protocol, raw answer and script is in <a href="https://github.com/Oliwer-Krupa/ai-investing-studies">the repository</a>,
+<p>The studies were planned, run and written by Claude (Opus 5.6) in Claude Code, so where Claude models are tested, Claude tests Claude. The protocols, the answers of the main runs
+and all scripts are in <a href="https://github.com/Oliwer-Krupa/ai-investing-studies">the repository</a>,
 so you can check them. Nothing here is investment advice.</p>
 </footer>
 </body>

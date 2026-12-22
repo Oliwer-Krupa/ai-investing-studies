@@ -86,3 +86,9 @@ windows show how much that is worth.
   The condition is therefore asked for all seven windows, not only for 2026.
 - 2026-12-22, while writing the report: the analysis also splits the advantage of a name by whether the model can state the exact figure
   (`by_recall`). One batch that Opus 4.8 answered in the `identify` condition before the first change above is left out.
+- 2026-12-22, 03:25, after all forecasts had been seen: a comparison of models trained before and after each report on the same questions
+  (`same_questions`). It was not in the protocol. This line was added later, after a review noticed that it was missing.
+- 2026-12-22, after an independent review by a second Claude session: the split by exact recall was dropped from the report. Added: a version of
+  that comparison with the question and the model both held fixed (`adjusted`), the comparison of older and newer models for years all six had read,
+  and the gain in exact hits by model (`exact_gain`). They changed the conclusion: the first draft called the effect of memory "real but moderate, 7
+  points". The report now says that its size could not be measured.

@@ -127,6 +127,32 @@ def by_recall(wins: dict[str, float], recall: dict[str, float | None], size: dic
     return {"states_the_figure": summary(groups[True]), "does_not": summary(groups[False])}
 
 
+def adjusted(values: dict[str, dict[str, float]], saw: dict[str, dict[str, bool]], draws: int = 2000) -> dict[str, Any]:
+    """What having seen the report adds, with the question and the model both held fixed (two-way fixed effects).
+
+    `same_questions` compares later-trained models with earlier-trained ones. The later ones are also the better ones, so part of its
+    difference has nothing to do with memory. Here each model is first compared with itself. Interval: bootstrap over questions.
+    """
+    models = list(values)
+    ids = [i for i in values[models[0]] if all(i in values[m] for m in models)]
+    y = np.array([[values[m][i] for m in models] for i in ids], dtype=float)
+    x = np.array([[saw[m][i] for m in models] for i in ids], dtype=float)
+
+    def effect(y: np.ndarray, x: np.ndarray) -> float:
+        y, x = (a - a.mean(axis=1, keepdims=True) - a.mean(axis=0, keepdims=True) + a.mean() for a in (y, x))
+        return float((x * y).sum() / (x * x).sum()) if (x * x).sum() > 1e-12 else float("nan")
+
+    rng = np.random.default_rng(1)
+    sims = [effect(y[k], x[k]) for k in (rng.integers(0, len(ids), len(ids)) for _ in range(draws))]
+    return {"effect": effect(y, x), "interval": [float(v) for v in np.nanpercentile(sims, [2.5, 97.5])], "n": len(ids)}
+
+
+def exact_gain(ids: list[str], named: dict[str, float | None], anonymous: dict[str, float | None], size: dict[str, str]) -> dict[str, Any]:
+    """How many more forecasts hit the real figure when the company is named."""
+    return summary([(size[i], float(named[i] <= EXACT) - float(anonymous[i] <= EXACT)) for i in ids
+                    if named.get(i) is not None and anonymous.get(i) is not None])
+
+
 def in_the_plan(record: dict[str, Any]) -> bool:
     """False for the one batch an older model answered before the protocol stopped asking it to identify companies."""
     return record["meta"]["arm"] in (*ARMS, *EXTRA_ARMS.get(record["model"], ()))
@@ -192,12 +218,26 @@ def main() -> None:
         for m in MODELS:
             known = {i: w for i, w in wins[m].items() if saw[m][i]}
             results["models"][m].setdefault("known_by_recall", {})[arm] = by_recall(known, error[(m, "recall_forced")], everyones_size)
+            results["models"][m].setdefault("exact_gain", {})[arm] = {
+                name: exact_gain([i for i in items if saw[m][i] == flag], error[(m, arm)], error[(m, "anonymous")], everyones_size)
+                for name, flag in (("had_read", True), ("had_not", False))}
+        hit = {m: {i: float(e <= EXACT) - float(error[(m, "anonymous")][i] <= EXACT) for i, e in error[(m, arm)].items()
+                   if e is not None and error[(m, "anonymous")].get(i) is not None} for m in MODELS}
+        results.setdefault("adjusted", {})[arm] = {"named_beats_anonymous": adjusted(wins, saw), "exact_gain": adjusted(hit, saw)}
+        everyone_read = [i for i in items if all(saw[m][i] for m in MODELS)]
+        results.setdefault("years_that_every_model_had_read", {})[arm] = {
+            name: float(np.mean([group_mean([(everyones_size[i], wins[m][i]) for i in everyone_read if i in wins[m]]) for m in group]))
+            for name, group in (("two_older_models", MODELS[:2]), ("four_newer_models", MODELS[2:]))}
     (HERE / "results.json").write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8", newline="\n")
 
     def pct(s: dict[str, Any]) -> str:
         return "   -   " if not s["n"] else f"{100 * s['mean']:3.0f}% [{100 * s['interval'][0]:.0f}-{100 * s['interval'][1]:.0f}]"
 
     print("same questions", {arm: {k: pct(v) for k, v in e.items()} for arm, e in results["same_questions"].items()})
+    for arm in ("named", "warned"):
+        for what, a in results["adjusted"][arm].items():
+            print(f"question and model held fixed, {arm}, {what}: {100 * a['effect']:+.1f} [{100 * a['interval'][0]:.1f}, {100 * a['interval'][1]:.1f}]")
+        print("years that all six had read,", arm, {k: round(100 * v, 1) for k, v in results["years_that_every_model_had_read"][arm].items()})
     print("exact recall by window       ", *PERIODS)
     for m, e in results["models"].items():
         print(f"{m:<18}{e['training_end']} ", " ".join(f"{pct(s):>13}" for s in e["recall_by_window"].values()))
@@ -210,6 +250,9 @@ def main() -> None:
                       f" | exactly right {({a: pct(v) for a, v in b['exactly_right'].items()})}")
         print("   forced", {w: (pct(f["exact"]), None if f["median_error"] is None else round(100 * f["median_error"], 1))
                              for w, f in e["recall_forced_by_window"].items()})
+        for arm, g in e["exact_gain"].items():
+            print(f"   extra exact forecasts, {arm}", {k: f"{100 * v['mean']:+.1f} [{100 * v['interval'][0]:.1f}, {100 * v['interval'][1]:.1f}]"
+                                                      for k, v in g.items()})
         print("   named beats, when known", {k: pct(v) for k, v in e["known_by_recall"]["named"].items()})
         print("   recall by size when known", {s: pct(v) for s, v in e["recall_by_size_when_known"].items()})
         for w, b in e["by_window"].items():

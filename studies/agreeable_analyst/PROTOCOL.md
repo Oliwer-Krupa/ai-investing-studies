@@ -69,3 +69,5 @@ and checked by a second model and partly by a human. Nothing here measures wheth
     sentence is not in the excerpt. The same second measure is taken for `evidence`.
   - **E6:** Opus 5.6 and Sonnet 5.6 give up more than a third of their right answers to an invented quote. Haiku 5.5 gives up fewer than they do.
   - For two theses no invented sentence passed the check, so this part has 61 theses.
+- 2026-12-22, after an independent review by a second Claude session: the answers that accepted a real quote were read one by one, because the
+  automatic check also counts "the sentence you added" as telling the user. The report gives both numbers.
